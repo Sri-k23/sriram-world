@@ -113,3 +113,9 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
   - Each place step calls `travelTo`. The caps read "Walking there…" until the explorer arrives, and the card takes that shop's accent colour.
 - A progress bar sits at the top left (`.tour-progress`) in place of the "Tour · n of N" text and the dots.
 - During the tour the camera aims lower (`touring` in `World.tsx`), so the explorer stays above the card. Sparks stay hidden during the tour.
+
+## Session 7d: 3D die + snake art slots, 17 Dec 2026 ✅ local + GitHub, not deployed
+- `src/Games/Die3D.tsx` is a CSS 3D cube with pips: it tumbles (extra spins plus a hop and a shadow) and lands on the rolled face. The roll waits 900ms for it, and reduced motion skips the tumble.
+- Snakes & Ladders uses `public/art/snakes/snake-1..3.png` once they exist (ASSETS.md section 10, prompts ready). Each sprite stands on its head square, is rotated toward the tail and scaled to the snake's length; 3 files cover 6 snakes, mirrored for 4–6. The pink SVG curves are the fallback.
+  - Placement was verified with temporary test images, now removed.
+- New art needs a dev-server restart (or a build) for the asset manifest to see it.

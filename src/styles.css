@@ -609,8 +609,28 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .sl-token.static { position: static; display: inline-block; width: 14px; transform: none; margin: 0 4px 0 0; vertical-align: -2px; }
 .sl-side { display: grid; gap: 10px; justify-items: start; }
 .sl-legend { display: flex; gap: 14px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
-.die { font-size: 64px; line-height: 1; color: var(--ink); }
-.die.rolling { animation: wiggle 140ms infinite; }
+/* 3D die: a 64px cube, faces pushed out 32px */
+.die3d { position: relative; width: 64px; height: 64px; margin: 10px 8px 14px; perspective: 400px; }
+.die3d-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 850ms cubic-bezier(.2,.75,.25,1.05); }
+.die3d-face {
+  position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 9px; gap: 2px;
+  background: linear-gradient(145deg, #fff 0%, #f1f2f7 100%); border: 2px solid #d9dce5; border-radius: 14px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.06); backface-visibility: hidden;
+}
+.die3d-face i { width: 11px; height: 11px; place-self: center; border-radius: 50%; }
+.die3d-face i.on { background: radial-gradient(circle at 35% 35%, #4a4f5c, #14151a 70%); }
+.die3d-face.f1 i.on { background: radial-gradient(circle at 35% 35%, #ff7aa8, #d63a85 70%); width: 15px; height: 15px; }
+.f1 { transform: translateZ(32px); }
+.f6 { transform: rotateY(180deg) translateZ(32px); }
+.f2 { transform: rotateY(90deg) translateZ(32px); }
+.f5 { transform: rotateY(-90deg) translateZ(32px); }
+.f3 { transform: rotateX(90deg) translateZ(32px); }
+.f4 { transform: rotateX(-90deg) translateZ(32px); }
+.die3d-shadow { position: absolute; left: 6px; right: 6px; bottom: -12px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.16); filter: blur(3px); transition: transform 850ms; }
+.die3d.rolling .die3d-cube { animation: die-hop 850ms cubic-bezier(.3,.7,.4,1); }
+.die3d.rolling .die3d-shadow { animation: die-shadow 850ms cubic-bezier(.3,.7,.4,1); }
+@keyframes die-hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -26px; } 70% { translate: 0 0; } 82% { translate: 0 -6px; } }
+@keyframes die-shadow { 35% { transform: scale(.6); opacity: .5; } }
 .result { border-radius: 18px; padding: 14px 16px; border: 2px solid; border-bottom-width: 5px; animation: rise 300ms cubic-bezier(.2,.9,.3,1.2) both; }
 .result.win { background: #dcfce7; border-color: #22c55e; color: #0b5d2e; }
 .result.lose, .result.draw { background: #f6f7fb; border-color: var(--line); color: var(--ink); }
@@ -619,7 +639,8 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .result-cta { margin-top: 12px; }
 .why { font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px 12px; border-radius: 999px; background: #fff; border: 2px solid currentColor; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
-  .builder, .tour, .tour-target, .ttt-cell span, .die.rolling, .result { animation: none !important; }
+  .builder, .tour, .tour-target, .ttt-cell span, .die3d.rolling .die3d-cube, .die3d.rolling .die3d-shadow, .result { animation: none !important; }
+  .die3d-cube { transition-duration: 1ms; }
   .sl-token { transition: none; }
 }
 

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Button3D } from "../UI/Button3D";
 import { Result } from "./Result";
+import { Die3D } from "./Die3D";
+import { hasAsset } from "../assets";
+
+/** Snake art from ASSETS.md section 10: drawn head at the top, tail at the bottom, 2:3 portrait, transparent. */
+const SNAKE_ART = [1, 2, 3].map((n) => `/art/snakes/snake-${n}.png`);
 
 // Classic jumps: ladders climb, snakes slide.
 const LADDERS: Record<number, number> = { 3: 22, 8: 30, 28: 84, 58: 77, 75: 86, 80: 99 };
@@ -14,12 +19,12 @@ function xy(n: number) {
   return { x: c + 0.5, y: 9 - r + 0.5 };
 }
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const PIPS = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
 export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
   const [pos, setPos] = useState<[number, number]>([1, 1]); // [you, computer]
   const [turn, setTurn] = useState<0 | 1>(0);
   const [die, setDie] = useState(1);
+  const [spins, setSpins] = useState(0);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("Roll to start. First to 100 wins (you need the exact number).");
   const [win, setWin] = useState<0 | 1 | null>(null);
@@ -32,10 +37,10 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
 
   async function play(who: 0 | 1) {
     setBusy(true);
-    for (let i = 0; i < 6; i++) { setDie(1 + Math.floor(Math.random() * 6)); await wait(70); }
     const roll = 1 + Math.floor(Math.random() * 6);
+    setSpins((n) => n + 1);
     setDie(roll);
-    await wait(250);
+    await wait(900); // let the cube tumble and land
     if (!alive.current) return;
     let p = pos[who];
     const name = who === 0 ? "You" : "Computer";
@@ -104,8 +109,19 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
                 </g>
               );
             })}
-            {Object.entries(SNAKES).map(([a, b]) => {
+            {Object.entries(SNAKES).map(([a, b], i) => {
               const p = xy(+a), q = xy(+b);
+              const art = SNAKE_ART[i % SNAKE_ART.length];
+              if (hasAsset(art)) {
+                // stand the sprite on the head square, rotate it to point at the tail, scale it to the snake's length
+                const len = Math.hypot(q.x - p.x, q.y - p.y) + 0.9;
+                const deg = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI - 90;
+                return (
+                  <g key={a} transform={`translate(${p.x} ${p.y}) rotate(${deg})${i >= SNAKE_ART.length ? " scale(-1 1)" : ""}`}>
+                    <image href={art} x={(-len * 2) / 3 / 2} y={-0.45} width={(len * 2) / 3} height={len} preserveAspectRatio="none" />
+                  </g>
+                );
+              }
               const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
               const d = `M${p.x} ${p.y} C ${mx + 1.4} ${p.y + (q.y - p.y) * 0.25}, ${mx - 1.4} ${p.y + (q.y - p.y) * 0.75}, ${q.x} ${q.y}`;
               return (
@@ -123,7 +139,7 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
         </div>
         <div className="sl-side">
           <div className="sl-legend"><span><i className="sl-token t0 static" /> You · {pos[0]}</span><span><i className="sl-token t1 static" /> Computer · {pos[1]}</span></div>
-          <div className={`die ${busy ? "rolling" : ""}`} aria-label={`Die shows ${die}`}>{PIPS[die]}</div>
+          <Die3D value={die} spins={spins} rolling={busy} />
           <p className="game-status" aria-live="polite">{msg}</p>
           {win === null && <Button3D accent="#22C55E" base="#15934A" disabled={busy || turn === 1} onClick={() => play(0)}>{turn === 1 ? "Computer's turn…" : "Roll the die"}</Button3D>}
         </div>

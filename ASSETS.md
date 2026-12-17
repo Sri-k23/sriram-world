@@ -126,6 +126,29 @@ These are **seamless, tileable** square textures wrapped onto the 3D streets, gr
 
 ---
 
+## 10. Snakes for Snakes & Ladders (3)
+**Save as:** `public/art/snakes/snake-1.png`, `snake-2.png`, `snake-3.png`. **Size:** 1024×1536 (portrait 2:3), **transparent background**.
+
+The board stands each picture on the snake's head square and stretches it down to the tail. So every snake must be drawn the same way: **head at the top centre, tail at the bottom centre, nothing else in the image.** Each file is used twice, the second time mirrored, so 3 pictures cover all 6 snakes.
+
+Use the 3D style block above, then add:
+
+> A single cute cartoon snake seen from directly above, as a game piece for a Snakes & Ladders board. Its head is at the top centre of the image, facing up, with big friendly eyes and a small smile. Its body winds down the image in a smooth S-curve and ends in a thin pointed tail at the bottom centre. The body is evenly thick and chunky and stays within the middle half of the image width. Glossy soft-plastic toy material with subtle scale texture, a lighter belly stripe, soft studio lighting. Transparent background, no shadow on the ground, no board, no text.
+
+Then add the colour:
+
+| File | Snake |
+|---|---|
+| `snake-1.png` | bright coral-pink `#FF5CA8` with a magenta belly stripe and darker pink diamond spots |
+| `snake-2.png` | lime green `#22C55E` with a yellow belly and dark-green bands |
+| `snake-3.png` | violet `#7C5CFF` with a lavender belly and amber `#FFB020` spots |
+
+**Tips:**
+- If ChatGPT adds a background, ask: "same image, fully transparent background, PNG".
+- If the head isn't at the very top, ask: "rotate so the head is at the top centre and the tail at the bottom centre".
+
+---
+
 ## 3D models in use
 Free CC0 packs by Kenney (kenney.nl), in `public/models` (licence in `LICENSE-kenney.txt`): Mini Characters (the 13 explorers, with walk/idle/wave animations), City Kit Suburban (8 houses, 4 colour palettes) and Nature Kit (trees, palms, bushes, flowers). Your branded shopfronts and rooftop landmarks stay hand-built.
 
@@ -138,3 +161,4 @@ Free CC0 packs by Kenney (kenney.nl), in `public/models` (licence in `LICENSE-ke
 - [ ] og.png
 - [ ] 7 textures
 - [ ] sky.png
+- [ ] 3 snakes (snake-1…3)
