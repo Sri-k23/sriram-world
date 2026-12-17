@@ -540,12 +540,16 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 }
 .char-arrow:active { border-bottom-width: 2px; transform: translateY(4px); }
 .char-arrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.char-count { display: grid; text-align: center; }
-.char-count strong { font-family: "Geist Pixel Circle", monospace; font-weight: 400; font-size: 24px; }
-.char-count span { color: var(--muted); font-weight: 600; font-size: 14px; }
-.char-dots { display: flex; justify-content: center; gap: 5px; margin-top: 12px; }
-.char-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: transform 160ms; }
-.char-dots i.on { background: #7c5cff; transform: scale(1.4); }
+.char-count { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.char-count span { color: var(--muted); font-weight: 700; font-size: 13px; }
+.char-face { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.char-face.big { width: 84px; height: 84px; border-radius: 22px; background: #f1edff; border: 3px solid #7c5cff; box-shadow: 0 5px 0 #5638d6; animation: pop 280ms cubic-bezier(.2,.9,.3,1.6) both; }
+.char-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+.char-pick { aspect-ratio: 1; padding: 0; cursor: pointer; background: #f6f7fb; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; overflow: hidden; transition: transform 140ms cubic-bezier(.2,.9,.3,1.6); }
+.char-pick:hover { transform: translateY(-2px); }
+.char-pick.on { border-color: #7c5cff; background: #f1edff; box-shadow: 0 0 0 2px #7c5cff; transform: translateY(-2px); }
+.char-pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .char-face.big { animation: none; } .char-pick { transition: none; } }
 .tour-skip:focus-visible, .why:focus-visible, .ttt-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .builder-cta { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .builder-cta .btn3d { flex: 1; white-space: nowrap; }

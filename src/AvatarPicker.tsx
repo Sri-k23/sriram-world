@@ -5,6 +5,9 @@ import { Button3D } from "./UI/Button3D";
 import { EnterKey } from "./UI/EnterKey";
 import { PixelText } from "./UI/PixelText";
 
+/** Face portraits rendered from each 3D explorer (public/art/faces/N.png). */
+const face = (i: number) => `/art/faces/${i}.png`;
+
 export function AvatarPicker() {
   const char = useGame((s) => s.draft.char);
   const setDraft = useGame((s) => s.setDraft);
@@ -33,12 +36,18 @@ export function AvatarPicker() {
       <div className="char-select">
         <button type="button" className="char-arrow" aria-label="Previous explorer" onClick={() => go(-1)}>◀</button>
         <div className="char-count" aria-live="polite">
-          <strong>Explorer {char + 1}</strong>
-          <span>of {n}</span>
+          <img className="char-face big" src={face(char)} alt="" key={char} />
+          <span>Explorer {char + 1} of {n}</span>
         </div>
         <button type="button" className="char-arrow" aria-label="Next explorer" onClick={() => go(1)}>▶</button>
       </div>
-      <div className="char-dots" aria-hidden="true">{CHARACTERS.map((_, i) => <i key={i} className={i === char ? "on" : ""} />)}</div>
+      <div className="char-grid" role="group" aria-label="All explorers">
+        {CHARACTERS.map((_, i) => (
+          <button key={i} type="button" className={`char-pick ${i === char ? "on" : ""}`} aria-label={`Explorer ${i + 1}`} aria-pressed={i === char} onClick={() => setDraft({ char: i })}>
+            <img className="char-face" src={face(i)} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
       <div className="builder-cta">
         <Button3D variant="light" onClick={() => setDraft(randomLook())}>🎲 Surprise me</Button3D>
         <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <EnterKey /></Button3D>

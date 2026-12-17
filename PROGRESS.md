@@ -135,3 +135,7 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - `TypedHeadline` in Intro.tsx types it letter by letter with a blinking block cursor.
   - The untyped rest is `visibility: hidden` and the cursor is a zero-width anchor, so lines never reflow.
   - It has an aria-label with the full text. Reduced motion shows it instantly.
+
+## Session 7g: Face picker, 17 Dec 2026
+- `public/art/faces/0–12.png` (192px, about 20 KB each) are portraits rendered once from the Kenney GLBs in the browser: head framing, idle pose, transparent background. Re-render them if `CHARACTERS` changes.
+- The builder shows the active face large between ◀ ▶, with a 7-column grid of all 13 faces to tap. This replaces the dots.
