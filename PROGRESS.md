@@ -35,3 +35,16 @@
 **Note for later sessions (from Sriram):** UI skills from https://www.ui-skills.com/ may be used. Good fits for polish (session 4 / Later): `improve-animations` (emilkowalski, read-only audit) and `better-ui` (jakubkrehel). The local `make-interfaces-feel-better` skill already covers similar ground. Skip the liquid-glass/refraction WebGL skills and `3d-high-poly-models` (perf budget, primitives-only rule). `3d-falling-leaves` and `3d-four-seasons` are ambient life, which is "Later" scope.
 
 **Session 2 add-on:** Sriram's backdrops (made in ChatGPT) added as `public/bg/desktop.webp` and `public/bg/mobile.webp` (portrait screens) and used as the `.world` CSS background. The 3D water disc was removed; the island sits on the backdrop sea. Skills `improve-animations` and `better-ui` are now installed.
+
+## Session 3 — Content + fast path + deploy (17 Dec 2026) ✅
+**Live:** https://sriram-world.vercel.app (Vercel project `sriram-world`, deployed under the CLI's default scope `presales-academy`).
+
+**Done:** LevelBanner + BottomSheet replace the `.status` pill (desktop: banner on top, sheet with an "Enter" CTA; touch: compact sheet above the D-pad saying "Tap A to enter"). Full place panels driven by `openPanel` (scrim + dialog, Esc/✕/scrim click close; Esc inside a case study goes back to the cards). Shared `Sections.tsx` renders all content from `content.ts` for both the world panels and the fast-path page; `TODO:` lines show as yellow dashed placeholders. Projects: Freemium Portal V2 first, Detour second, Binocs as a locked "Coming soon" card. One shared case-study layout (who/what/why, process as a zigzag disc path, scenario cards, gallery, learnings). Fast-path page (`Portfolio.tsx`) with sticky nav ("Explore my world →" + section chips), hero + resume button. "Skip to portfolio" chip top-left in the world. Hash routing per BRIEF 12.5 (`store.ts` `route`; keyboard ignores movement outside the world and while a panel is open). Missing images/resume: a Vite virtual module (`virtual:assets`, in `vite.config.ts`) lists files in `public/projects/` and `public/resume.pdf` at build time, so missing files render placeholders or "Resume coming soon" with no 404s. Meta/OG/Twitter tags with absolute URLs (`index.html`), noscript fallback, README.
+
+**Files:** vite.config.ts, index.html, README.md, src/{App.tsx, store.ts, useKeyboard.ts, styles.css, assets.ts, virtual.d.ts, Sections.tsx, PlaceUI.tsx, Portfolio.tsx}, src/UI/{LevelBanner, BottomSheet, SafeImg}.tsx.
+
+**Known issues:** OG image is the `.webp` backdrop (some platforms, e.g. LinkedIn, may not preview webp; a 1200×630 PNG at `public/og.png` would be safer). After adding resume/images, restart dev or redeploy (manifest is built at build time). Touch sheet slightly overlaps the front edge of the Home Base disc on 375×812. Fast-path content is client-rendered. Real-phone testing not done yet.
+
+**Redeploy:** `npx vercel --prod` (already linked; `.vercel/` and `.env.local` are git-ignored).
+
+**Next — Session 4 (fix-up):** Sriram tests on his phone and sends a batch of issues; max ~5 targeted fixes.

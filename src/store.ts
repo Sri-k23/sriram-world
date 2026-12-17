@@ -5,27 +5,48 @@ import { findPath, isWalkable, type Tile } from "./World/grid";
 export type Dir = "up" | "down" | "left" | "right";
 const DELTA: Record<Dir, Tile> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
+export type Route = { mode: "world" | "portfolio"; section: string | null; slug: string | null };
+
+/** Hash routing (BRIEF 12.5): "" = world; "#about", "#projects/<slug>"… = fast-path page. */
+export function parseHash(h = location.hash): Route {
+  const [section = "", slug = ""] = decodeURIComponent(h.replace(/^#\/?/, "")).split("/");
+  return section ? { mode: "portfolio", section, slug: slug || null } : { mode: "world", section: null, slug: null };
+}
+export function goPortfolio(hash = "portfolio") {
+  location.hash = hash;
+}
+export function goWorld() {
+  history.pushState(null, "", location.pathname + location.search);
+  useGame.getState().setRoute(parseHash(""));
+}
+
 type GameState = {
-  mode: "world" | "portfolio";
+  route: Route;
+  caseSlug: string | null;    // case study open inside the world's Projects panel
+  setRoute: (r: Route) => void;
+  openCase: (slug: string | null) => void;
   tile: Tile;                 // tile the avatar last arrived on
   activePlace: PlaceId | null; // place the avatar is standing on
-  openPanel: PlaceId | null;  // panel UI arrives in session 3
+  openPanel: PlaceId | null;
   arrive: (t: Tile) => void;
   interact: () => void;
   close: () => void;
 };
 
 export const useGame = create<GameState>((set, get) => ({
-  mode: "world",
+  route: parseHash(),
+  caseSlug: null,
+  setRoute: (route) => set({ route, openPanel: null, caseSlug: null }),
+  openCase: (caseSlug) => set({ caseSlug }),
   tile: placeById.home.tile,
   activePlace: "home",
   openPanel: null,
   arrive: (t) => set({ tile: t, activePlace: placeAt(t[0], t[1])?.id ?? null }),
   interact: () => {
     const p = get().activePlace;
-    if (p) set({ openPanel: p });
+    if (p && !get().openPanel) set({ openPanel: p, caseSlug: null });
   },
-  close: () => set({ openPanel: null }),
+  close: () => (get().caseSlug ? set({ caseSlug: null }) : set({ openPanel: null })),
 }));
 
 // ---- Movement input (mutable, read every frame; no React re-renders) ----
