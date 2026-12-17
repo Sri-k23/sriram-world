@@ -58,7 +58,7 @@
 
 **Next:** Sriram tests on his phone, and sends the next batch of issues.
 
-## Session 5 — City redesign from Sriram's feedback (17 Dec 2026) ✅ local, not deployed
+## Session 5 — City redesign from Sriram's feedback (17 Dec 2026) ✅ live
 **Feedback:** opener "welcome to a design engineer's world" → 3D walk-through of a mini city with a map; a loader first; every shop custom; **no "Skip to portfolio" — the world is the portfolio**; playful like Brilliant with "aha" moments (refs: peopleofbengaluru.com, nexroom.framer.website).
 
 **Done:**
@@ -71,4 +71,4 @@
 
 **Files:** src/{App, Intro, Hud, store, places, useKeyboard, PlaceUI, Sections, styles.css}, src/World/{World, Island, Props, Avatar, grid}, src/Places/Place.tsx, src/UI/KeyHint.tsx, index.html; deleted src/Portfolio.tsx.
 
-**Known issues:** BRIEF section 7 (recruiter fast path) is superseded by Sriram's feedback; deep links + the map are the quick route now. Fast-path SEO content is gone (meta tags remain). 3D chunk still ~247 KB gzip. Not yet tested on a real phone. Not deployed: run `npx vercel --prod`.
+**Known issues:** BRIEF section 7 (recruiter fast path) is superseded by Sriram's feedback; deep links + the map are the quick route now. Fast-path SEO content is gone (meta tags remain). 3D chunk still ~247 KB gzip. Not yet tested on a real phone. Deployed with `npx vercel --prod`.
