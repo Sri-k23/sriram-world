@@ -65,7 +65,7 @@ export function PlacePanel() {
       <div className="panel" role="dialog" aria-modal="true" aria-label={`${p.name}: ${p.section}`} tabIndex={-1} ref={ref}>
         <header className="panel-head">
           <LevelBanner level={`${p.level} · ${p.name}`} title={p.section} accent={p.accent} base={p.base} as="h2" />
-          <Button3D variant="light" className="close" aria-label="Close (Esc)" onClick={() => useGame.setState({ openPanel: null, caseSlug: null })}>✕</Button3D>
+          <Button3D variant="light" className="close" aria-label="Close (Esc)" onClick={() => useGame.setState({ openPanel: null, caseSlug: null })}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg></Button3D>
         </header>
         <Body id={id} />
       </div>

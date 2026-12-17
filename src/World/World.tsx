@@ -19,7 +19,7 @@ function CameraFit() {
   useLayoutEffect(() => {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const top = 64; // chips / status pill
-    const bottom = coarse ? 200 : 24; // D-pad on touch devices
+    const bottom = coarse ? 290 : 24; // D-pad + compact sheet on touch devices
     const w = COLS + 1.2;
     const h = ROWS * Math.sin(ELEV) + 2.2 * Math.cos(ELEV) + 1.2; // ground depth + landmark height
     const availH = Math.max(200, size.height - top - bottom);
