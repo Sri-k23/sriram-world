@@ -498,7 +498,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 }
 
 .hero-xp {
-  position: absolute; z-index: 2; right: 66px; top: 84px; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+  position: absolute; z-index: 2; right: 146px; top: 22px; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
   font-size: 12px; font-weight: 800; color: #0b5d2e; background: #dcfce7; border: 2px solid #22c55e; border-bottom-width: 3px;
   animation: xp-float 1.8s 300ms cubic-bezier(.2,.9,.3,1.4) both;
 }

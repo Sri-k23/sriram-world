@@ -4,7 +4,8 @@ import { useEffect, useRef, type CSSProperties, type ElementType } from "react";
 export type Part = string | { t: string; c: string };
 
 const FONT = '"Times New Roman", Times, "Noto Serif", serif';
-const LOW = 24; // glyph size in "pixels": smaller = chunkier (below ~20 serif hairlines drop out)
+const TARGET = 30; // glyph size in "pixels": smaller = chunkier, larger = easier to read
+const WEIGHT = 700; // bold keeps serif strokes at least a pixel thick
 
 /**
  * Bitmap serif headline: draws the text at low resolution on a canvas, snaps the anti-aliasing to hard
@@ -23,10 +24,12 @@ export function PixelText({ as: Tag = "h1", parts, className, id, style }: { as?
     const draw = () => {
       const cs = getComputedStyle(el);
       const size = parseFloat(cs.fontSize);
-      const scale = Math.max(1, size / LOW);
+      // whole-number pixel size so every "pixel" is the same width (fractional scaling looks smeared)
+      const scale = Math.max(2, Math.round(size / TARGET));
+      const LOW = Math.round(size / scale);
       const maxW = Math.max(40, el.clientWidth / scale);
       const g = c.getContext("2d", { willReadFrequently: true })!;
-      g.font = `${LOW}px ${FONT}`;
+      g.font = `${WEIGHT} ${LOW}px ${FONT}`;
       (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
       const align = cs.textAlign === "center" ? "center" : "left";
 
@@ -55,7 +58,7 @@ export function PixelText({ as: Tag = "h1", parts, className, id, style }: { as?
       const H = lineH * lines.length + Math.ceil(LOW * 0.3);
       c.width = W;
       c.height = H;
-      g.font = `${LOW}px ${FONT}`;
+      g.font = `${WEIGHT} ${LOW}px ${FONT}`;
       (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
       g.textBaseline = "alphabetic";
       lines.forEach((l, i) => {
@@ -69,7 +72,7 @@ export function PixelText({ as: Tag = "h1", parts, className, id, style }: { as?
       // snap soft edges to hard pixels
       const img = g.getImageData(0, 0, W, H);
       const d = img.data;
-      for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 70 ? 255 : 0;
+      for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 100 ? 255 : 0;
       g.putImageData(img, 0, 0);
       c.style.width = `${W * scale}px`;
       c.style.height = `${H * scale}px`;

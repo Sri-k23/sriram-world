@@ -20,7 +20,7 @@ const LINES = [
   "Polishing the 3D buttons…",
   "Inflating the hot-air balloon…",
 ];
-const MIN_MS = reducedMotion ? 600 : 2400; // long enough to enjoy the stamps, short enough not to annoy
+const MIN_MS = reducedMotion ? 800 : 5200; // long enough to enjoy the turntable and every stamp landing
 
 /** Avatar turntable: cycles the 6 angle frames from ASSETS.md like a flipbook. Falls back to a CSS globe. */
 function Turntable() {
@@ -61,7 +61,7 @@ export function Loader() {
   }, [worldReady]);
 
   useEffect(() => {
-    const id = setInterval(() => setLine((l) => (l + 1) % LINES.length), 700);
+    const id = setInterval(() => setLine((l) => (l + 1) % LINES.length), 1100);
     return () => clearInterval(id);
   }, []);
 
@@ -69,7 +69,7 @@ export function Loader() {
   useEffect(() => {
     if (!finished) return;
     setDone(true);
-    const id = setTimeout(start, reducedMotion ? 0 : 450);
+    const id = setTimeout(start, reducedMotion ? 0 : 900);
     return () => clearTimeout(id);
   }, [finished, start]);
 
