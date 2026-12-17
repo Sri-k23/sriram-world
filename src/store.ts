@@ -1,59 +1,146 @@
 import { create } from "zustand";
-import { placeAt, placeById, type PlaceId } from "./places";
-import { findPath, isWalkable, type Tile } from "./World/grid";
+import { placeAt, placeById, places, type PlaceId } from "./places";
+import { findPath, isWalkable, SPARKS, toWorld, type Tile } from "./World/grid";
 
 export type Dir = "up" | "down" | "left" | "right";
 const DELTA: Record<Dir, Tile> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
-export type Route = { mode: "world" | "portfolio"; section: string | null; slug: string | null };
+export const XP_STAMP = 20;
+export const XP_SPARK = 10;
 
-/** Hash routing (BRIEF 12.5): "" = world; "#about", "#projects/<slug>"… = fast-path page. */
-export function parseHash(h = location.hash): Route {
+/** Deep links: "#about", "#projects", "#projects/<slug>"… open the world at that place with its panel open. */
+export function parseHash(h = location.hash): { place: PlaceId; slug: string | null } | null {
   const [section = "", slug = ""] = decodeURIComponent(h.replace(/^#\/?/, "")).split("/");
-  return section ? { mode: "portfolio", section, slug: slug || null } : { mode: "world", section: null, slug: null };
-}
-export function goPortfolio(hash = "portfolio") {
-  location.hash = hash;
-}
-export function goWorld() {
-  history.pushState(null, "", location.pathname + location.search);
-  useGame.getState().setRoute(parseHash(""));
+  return section in placeById ? { place: section as PlaceId, slug: slug || null } : null;
 }
 
-type GameState = {
-  route: Route;
-  caseSlug: string | null;    // case study open inside the world's Projects panel
-  setRoute: (r: Route) => void;
-  openCase: (slug: string | null) => void;
+// ---- Saved progress (stamps, sparks, badge) ----
+const KEY = "sw.progress";
+type Saved = { visited: PlaceId[]; found: number[]; badge: boolean };
+function load(): Saved {
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return {
+      visited: Array.isArray(p.visited) ? p.visited.filter((id: string) => id in placeById) : [],
+      found: Array.isArray(p.found) ? p.found.filter((n: unknown) => typeof n === "number" && n < SPARKS.length) : [],
+      badge: !!p.badge,
+    };
+  } catch {
+    return { visited: [], found: [], badge: false };
+  }
+}
+function save({ visited, found, badge }: Saved) {
+  try { localStorage.setItem(KEY, JSON.stringify({ visited, found, badge })); } catch { /* private mode */ }
+}
+
+type GameState = Saved & {
+  phase: "loading" | "intro" | "play";
+  ready: () => void;          // the 3D world has rendered
+  enter: () => void;          // leave the opener and start walking
+  mapOpen: boolean;
+  setMap: (open: boolean) => void;
+  toast: { title: string; xp: number } | null;
+  aha: number | null;         // index of the spark just found
+  badgeOpen: boolean;
   tile: Tile;                 // tile the avatar last arrived on
   activePlace: PlaceId | null; // place the avatar is standing on
   openPanel: PlaceId | null;
+  caseSlug: string | null;    // case study open inside the Projects panel
+  openCase: (slug: string | null) => void;
   arrive: (t: Tile) => void;
   interact: () => void;
-  close: () => void;
+  close: () => void;          // Esc: closes the top-most thing
+  closePanel: () => void;
+  jump: (place: PlaceId, slug?: string | null) => void;
 };
 
-export const useGame = create<GameState>((set, get) => ({
-  route: parseHash(),
-  caseSlug: null,
-  setRoute: (route) => set({ route, openPanel: null, caseSlug: null }),
-  openCase: (caseSlug) => set({ caseSlug }),
-  tile: placeById.home.tile,
-  activePlace: "home",
-  openPanel: null,
-  arrive: (t) => set({ tile: t, activePlace: placeAt(t[0], t[1])?.id ?? null }),
-  interact: () => {
-    const p = get().activePlace;
-    if (p && !get().openPanel) set({ openPanel: p, caseSlug: null });
-  },
-  close: () => (get().caseSlug ? set({ caseSlug: null }) : set({ openPanel: null })),
-}));
+const HOME = placeById.home.tile;
+
+export const useGame = create<GameState>((set, get) => {
+  const visit = (id: PlaceId) => {
+    if (get().visited.includes(id)) return;
+    set({ visited: [...get().visited, id], toast: { title: `Stamp collected: ${placeById[id].name}`, xp: XP_STAMP } });
+    save(get());
+  };
+  const maybeBadge = () => {
+    if (get().badge || get().visited.length < places.length) return;
+    set({ badge: true, badgeOpen: true });
+    save(get());
+  };
+  return {
+    ...load(),
+    phase: "loading",
+    ready: () => {
+      if (get().phase !== "loading") return;
+      const d = parseHash();
+      if (d) get().jump(d.place, d.slug);
+      else set({ phase: "intro" });
+    },
+    enter: () => get().phase === "intro" && set({ phase: "play" }),
+    mapOpen: false,
+    setMap: (mapOpen) => set({ mapOpen }),
+    toast: null,
+    aha: null,
+    badgeOpen: false,
+    tile: HOME,
+    activePlace: "home",
+    openPanel: null,
+    caseSlug: null,
+    openCase: (caseSlug) => set({ caseSlug }),
+    arrive: (t) => {
+      set({ tile: t, activePlace: placeAt(t[0], t[1])?.id ?? null });
+      const i = SPARKS.findIndex((s) => s[0] === t[0] && s[1] === t[1]);
+      if (i >= 0 && !get().found.includes(i)) {
+        set({ found: [...get().found, i], aha: i });
+        save(get());
+      }
+    },
+    interact: () => {
+      const p = get().activePlace;
+      if (!p || get().openPanel) return;
+      set({ openPanel: p, caseSlug: null });
+      visit(p);
+    },
+    close: () => {
+      const s = get();
+      if (s.badgeOpen) set({ badgeOpen: false });
+      else if (s.aha !== null) set({ aha: null });
+      else if (s.mapOpen) set({ mapOpen: false });
+      else if (s.caseSlug) set({ caseSlug: null });
+      else if (s.openPanel) s.closePanel();
+    },
+    closePanel: () => {
+      set({ openPanel: null, caseSlug: null });
+      maybeBadge();
+    },
+    jump: (place, slug = null) => {
+      const tile = placeById[place].tile;
+      motion.from = motion.to = tile;
+      motion.t = 1;
+      motion.queue = [];
+      motion.held = motion.pending = null;
+      set({ phase: "play", mapOpen: false, aha: null, tile, activePlace: place, openPanel: place, caseSlug: slug });
+      visit(place);
+    },
+  };
+});
+
+export const useXP = () => useGame((s) => s.visited.length * XP_STAMP + s.found.length * XP_SPARK);
+
+// Keep the URL shareable: an open panel is reflected in the hash.
+useGame.subscribe((s, p) => {
+  if (s.openPanel === p.openPanel && s.caseSlug === p.caseSlug) return;
+  const hash = s.openPanel ? `#${s.openPanel}${s.caseSlug ? `/${s.caseSlug}` : ""}` : "";
+  history.replaceState(null, "", location.pathname + location.search + hash);
+});
 
 // ---- Movement input (mutable, read every frame; no React re-renders) ----
 export const motion = {
-  from: placeById.home.tile as Tile,
-  to: placeById.home.tile as Tile,
+  from: HOME as Tile,
+  to: HOME as Tile,
   t: 1, // 0..1 progress from -> to
+  x: toWorld(...HOME)[0], // avatar world position, written by the avatar, read by the camera
+  z: toWorld(...HOME)[1],
   facing: 0,
   held: null as Dir | null,
   pending: null as Dir | null,
@@ -64,6 +151,7 @@ export function press(d: Dir) {
   motion.held = d;
   motion.pending = d;
   motion.queue = [];
+  if (useGame.getState().aha !== null) useGame.setState({ aha: null });
 }
 export function release(d?: Dir) {
   if (!d || motion.held === d) motion.held = null;
@@ -77,6 +165,12 @@ export function travelTo(t: Tile) {
 
 /** Called each frame when idle: returns the next tile to step to, if any. */
 export function nextStep(): Tile | null {
+  const g = useGame.getState();
+  if (g.phase !== "play" || g.openPanel || g.mapOpen || g.badgeOpen) {
+    motion.pending = null;
+    motion.queue = [];
+    return null;
+  }
   const [c, r] = motion.to;
   const dir = motion.pending ?? motion.held;
   motion.pending = null;

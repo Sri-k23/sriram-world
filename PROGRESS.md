@@ -57,3 +57,18 @@
 **Known issues:** The audits found that the sheet and panel have no exit animation; this was left as is because they unmount instantly, and adding one needs a small unmount-delay hook. D-pad ▲◀▶▼ glyphs are fine. OG PNG is still pending. No real-phone test yet.
 
 **Next:** Sriram tests on his phone, and sends the next batch of issues.
+
+## Session 5 — City redesign from Sriram's feedback (17 Dec 2026) ✅ local, not deployed
+**Feedback:** opener "welcome to a design engineer's world" → 3D walk-through of a mini city with a map; a loader first; every shop custom; **no "Skip to portfolio" — the world is the portfolio**; playful like Brilliant with "aha" moments (refs: peopleofbengaluru.com, nexroom.framer.website).
+
+**Done:**
+- Flow: loader (`Building the city · NN%`) → opener over a slowly orbiting city (`Intro.tsx`) → "Enter the world" swoops the camera down to a follow shot behind the avatar (`World/World.tsx` `CameraRig`, perspective camera, fog, sea plane).
+- City: 15×13 island with streets (3 avenues, 3 cross streets, lane dashes), 20 pastel houses, 17 trees, 2 palms, food cart, boat (`World/grid.ts` decor config, `World/Props.tsx`, `World/Island.tsx`).
+- Shops: each place except Home Base is a 3-tile shop (awning, windows, door, canvas-texture sign with the section name) with its landmark scaled up on the roof and animated (train shuttles, post box sways, café bubble wobbles, phones pulse) (`Places/Place.tsx`). Discs sit on the street in front. Unvisited places show a floating marker.
+- HUD (`Hud.tsx`): XP pill (⚡), Map chip (`M` key) → SVG city map + place list with "Walk there →" (BFS) and stamp ticks; green "Stamp collected +20 XP" toast on first open of each place; 5 hidden sparks (yellow gems) → green "Aha!" card with a `profile.personality` line (+10 XP); all 6 stamps → World Explorer badge with confetti and a "Let's talk" CTA. Progress saved in localStorage (`sw.progress`).
+- Removed: Skip chip, `Portfolio.tsx` fast-path page, `route`/`goPortfolio`/`goWorld`. Deep links now open the **world** with that panel open (`/#about`, `/#projects/detour`…); the hash follows the open panel, so any panel is shareable.
+- `prefers-reduced-motion`: no orbit/swoop (camera cuts), no bobbing, no confetti or UI pops.
+
+**Files:** src/{App, Intro, Hud, store, places, useKeyboard, PlaceUI, Sections, styles.css}, src/World/{World, Island, Props, Avatar, grid}, src/Places/Place.tsx, src/UI/KeyHint.tsx, index.html; deleted src/Portfolio.tsx.
+
+**Known issues:** BRIEF section 7 (recruiter fast path) is superseded by Sriram's feedback; deep links + the map are the quick route now. Fast-path SEO content is gone (meta tags remain). 3D chunk still ~247 KB gzip. Not yet tested on a real phone. Not deployed: run `npx vercel --prod`.

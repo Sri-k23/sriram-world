@@ -23,7 +23,7 @@ export const orderedProjects = [...projects].sort((a, b) => {
 export const projectBySlug = (slug: string | null) => projects.find((p) => p.slug === slug && p.caseStudy) ?? null;
 
 export const teasers: Record<PlaceId, string> = {
-  home: "Welcome to my world. Walk to a place and open it to see that part of my portfolio.",
+  home: "Welcome to my world. Walk to a shop and open it to see that part of my portfolio.",
   about: profile.headline,
   projects: `Case studies: ${orderedProjects.filter((p) => p.featured).map((p) => p.client).join(" and ")}, with more on the way.`,
   experience: experience.map((r) => r.company).join(" · "),
@@ -39,16 +39,16 @@ export function ResumeButton() {
   );
 }
 
-export function HomeIntro({ onSkip }: { onSkip: () => void }) {
+export function HomeIntro({ onMap }: { onMap: () => void }) {
   return (
     <div className="stack" style={accentVars("home")}>
       <p className="lead">Hi, I'm {profile.name}, a {profile.title.toLowerCase()} in {profile.location}.</p>
       <p>{profile.headline}</p>
       <h3>How to play</h3>
       <p>
-        Walk with the arrow keys, WASD or the on-screen pad. Tap or click a place to walk there. Press Enter (or A) to open it and Esc to close.
+        Walk with the arrow keys, WASD or the on-screen pad. Tap or click a place to walk there. Press Enter (or A) to open it and Esc to close. Every place you open earns a stamp, and there are sparks hidden around the city.
       </p>
-      <div><Button3D onClick={onSkip}>Skip to portfolio</Button3D></div>
+      <div><Button3D onClick={onMap}>Open the map</Button3D></div>
     </div>
   );
 }

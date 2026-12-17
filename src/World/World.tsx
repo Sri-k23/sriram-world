@@ -1,56 +1,73 @@
-import { useLayoutEffect } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useThree } from "@react-three/fiber";
-import { COLS, ROWS } from "./grid";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Island } from "./Island";
-import { Props } from "./Props";
+import { Decor, Sparks } from "./Props";
 import { Avatar } from "./Avatar";
 import { Place } from "../Places/Place";
 import { places } from "../places";
+import { motion, useGame } from "../store";
+import { reducedMotion, toon } from "./toon";
 
-const ELEV = THREE.MathUtils.degToRad(52); // camera elevation
-const DIST = 30;
-const DIR = new THREE.Vector3(0, Math.sin(ELEV), Math.cos(ELEV));
-const UP = new THREE.Vector3(0, Math.cos(ELEV), -Math.sin(ELEV)); // screen-up in world space
+const SKY = "#CFE8FF";
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const coarse = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
-/** Fixed orthographic camera that fits the whole island, leaving room for the HUD. */
-function CameraFit() {
-  const { camera, size } = useThree();
-  useLayoutEffect(() => {
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const top = 64; // chips / status pill
-    const bottom = coarse ? 290 : 24; // D-pad + compact sheet on touch devices
-    const w = COLS + 1.2;
-    const h = ROWS * Math.sin(ELEV) + 2.2 * Math.cos(ELEV) + 1.2; // ground depth + landmark height
-    const availH = Math.max(200, size.height - top - bottom);
-    const zoom = Math.min(size.width / w, availH / h);
-    // shift so the island centres in the free area (between HUD top and bottom)
-    const shift = (bottom - top) / 2 / zoom;
-    const target = new THREE.Vector3(0, 0.3, 0).addScaledVector(UP, -shift);
-    camera.position.copy(target).addScaledVector(DIR, DIST);
-    camera.up.set(0, 1, 0);
-    camera.lookAt(target);
-    camera.zoom = zoom;
-    camera.updateProjectionMatrix();
-  }, [camera, size]);
+/**
+ * One camera, two shots: a slow orbit over the whole city (opener) and a follow shot behind the
+ * avatar (play). `fly` blends between them, so pressing "Enter the world" swoops down to street level.
+ */
+function CameraRig() {
+  const fly = useRef(useGame.getState().phase === "play" ? 1 : 0);
+  const ang = useRef(0.55);
+  const follow = useRef(new THREE.Vector3(motion.x, 0.4, motion.z));
+  const v = useRef({ over: new THREE.Vector3(), near: new THREE.Vector3(), look: new THREE.Vector3(), want: new THREE.Vector3() }).current;
+
+  useFrame(({ camera, size }, dt) => {
+    dt = Math.min(dt, 0.05);
+    const play = useGame.getState().phase === "play";
+    fly.current = reducedMotion ? (play ? 1 : 0) : THREE.MathUtils.clamp(fly.current + (play ? dt : -dt) / 2, 0, 1);
+    const e = smooth(fly.current);
+    const portrait = size.width < size.height;
+    if (!play && !reducedMotion) ang.current += dt * 0.07;
+
+    const R = portrait ? 30 : 19;
+    v.over.set(Math.sin(ang.current) * R, R * 0.7, Math.cos(ang.current) * R);
+    const k = portrait ? 1.3 : 1;
+    v.near.set(0, 7.2 * k, 7.4 * k);
+
+    // look slightly ahead of the avatar on touch so the D-pad and sheet don't cover it
+    v.want.set(motion.x, 0.4, motion.z + (coarse ? 1.6 : 0.4));
+    follow.current.lerp(v.want, 1 - Math.exp(-dt * 6));
+    v.look.set(0, portrait ? -9 : -5, 0).lerp(follow.current, e); // opener: push the city into the top half, above the headline
+    camera.position.copy(v.over).lerp(v.near, e).add(v.look);
+    camera.lookAt(v.look);
+  });
   return null;
 }
 
 export default function World() {
   return (
     <Canvas
-      orthographic
       flat
       dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      camera={{ near: 0.1, far: 100 }}
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+      camera={{ fov: 40, near: 0.1, far: 160, position: [10, 14, 16] }}
+      onCreated={() => requestAnimationFrame(() => useGame.getState().ready())}
       aria-hidden
     >
-      <CameraFit />
+      <color attach="background" args={[SKY]} />
+      <fog attach="fog" args={[SKY, 30, 85]} />
+      <CameraRig />
       <ambientLight intensity={1.3} />
       <directionalLight position={[-4, 10, 6]} intensity={1.8} />
+      {/* sea */}
+      <mesh rotation-x={-Math.PI / 2} position-y={-0.85} material={toon("#7FCBF2")}>
+        <circleGeometry args={[90, 48]} />
+      </mesh>
       <Island />
-      <Props />
+      <Decor />
+      <Sparks />
       {places.map((p) => (
         <Place key={p.id} place={p} />
       ))}

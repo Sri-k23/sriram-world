@@ -1,6 +1,6 @@
 // World overlays: the level banner + bottom sheet for the place you're on, and the full panel it opens.
 import { useEffect, useRef } from "react";
-import { goPortfolio, useGame } from "./store";
+import { useGame } from "./store";
 import { placeById, type PlaceId } from "./places";
 import { LevelBanner } from "./UI/LevelBanner";
 import { BottomSheet } from "./UI/BottomSheet";
@@ -9,7 +9,7 @@ import { About, CaseStudy, Contact, Experience, HomeIntro, ProjectCards, Testimo
 
 export function PlaceSheet() {
   const id = useGame((s) => s.activePlace);
-  const panel = useGame((s) => s.openPanel);
+  const panel = useGame((s) => s.openPanel || s.aha !== null);
   const interact = useGame((s) => s.interact);
   const p = id ? placeById[id] : null;
   return (
@@ -38,7 +38,7 @@ function Body({ id }: { id: PlaceId }) {
   const caseSlug = useGame((s) => s.caseSlug);
   const openCase = useGame((s) => s.openCase);
   switch (id) {
-    case "home": return <HomeIntro onSkip={() => goPortfolio()} />;
+    case "home": return <HomeIntro onMap={() => { useGame.getState().closePanel(); useGame.getState().setMap(true); }} />;
     case "about": return <About />;
     case "experience": return <Experience />;
     case "testimonials": return <Testimonials />;
@@ -61,11 +61,11 @@ export function PlacePanel() {
   if (!id) return null;
   const p = placeById[id];
   return (
-    <div className="scrim" onClick={(e) => e.target === e.currentTarget && useGame.setState({ openPanel: null, caseSlug: null })}>
+    <div className="scrim" onClick={(e) => e.target === e.currentTarget && useGame.getState().closePanel()}>
       <div className="panel" role="dialog" aria-modal="true" aria-label={`${p.name}: ${p.section}`} tabIndex={-1} ref={ref}>
         <header className="panel-head">
           <LevelBanner level={`${p.level} · ${p.name}`} title={p.section} accent={p.accent} base={p.base} as="h2" />
-          <Button3D variant="light" className="close" aria-label="Close (Esc)" onClick={() => useGame.setState({ openPanel: null, caseSlug: null })}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg></Button3D>
+          <Button3D variant="light" className="close" aria-label="Close (Esc)" onClick={() => useGame.getState().closePanel()}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg></Button3D>
         </header>
         <Body id={id} />
       </div>

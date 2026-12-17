@@ -38,6 +38,8 @@ export function Avatar() {
     const hf = placeAt(...motion.from) ? DISC_TOP : 0;
     const ht = placeAt(...motion.to) ? DISC_TOP : 0;
     root.current.position.set(fx + (tx - fx) * e, hf + (ht - hf) * e + (reducedMotion ? 0 : arc * HOP), fz + (tz - fz) * e);
+    motion.x = root.current.position.x;
+    motion.z = root.current.position.z;
 
     // turn toward travel direction (shortest angle)
     let d = motion.facing - root.current.rotation.y;

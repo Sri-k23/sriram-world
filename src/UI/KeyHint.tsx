@@ -19,7 +19,7 @@ export function KeyHint() {
       <span className="caps">How to play</span>
       <p>
         Walk with <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or <kbd>WASD</kbd>. Click a place to walk there.
-        Press <kbd>Enter</kbd> to open it, <kbd>Esc</kbd> to close.
+        Press <kbd>Enter</kbd> to open it, <kbd>M</kbd> for the map, <kbd>Esc</kbd> to close.
       </p>
       <Button3D onClick={close}>Got it</Button3D>
     </aside>
