@@ -664,7 +664,8 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 /* zero-width inline anchor (no line-break opportunity, so lines never reflow); the block is drawn over the next letter slot */
 .typed .type-cursor { position: relative; }
 .typed .type-glue { white-space: nowrap; }
-.typed .type-cursor::after { content: ""; position: absolute; left: 0.04em; bottom: -0.06em; width: 0.5em; height: 0.82em; background: currentColor; animation: blink 1s steps(1) infinite; }
+/* sits on the baseline at cap height, like a letter: Geist Pixel descent is 0.289em, cap height 0.723em, advance 0.56em */
+.typed .type-cursor::after { content: ""; position: absolute; left: 0.07em; bottom: 0.289em; width: 0.44em; height: 0.723em; background: currentColor; animation: blink 1s steps(1) infinite; }
 .typed .type-cursor:not(.done)::after { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typed .type-cursor::after { animation: none; opacity: 0; } }
