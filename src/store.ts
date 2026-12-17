@@ -9,33 +9,11 @@ export const XP_STAMP = 20;
 export const XP_SPARK = 10;
 export const XP_WIN = 15;
 
-export type Look = { skin: number; hair: number; hairColor: number; outfit: number; extra: number };
-export const LOOK = {
-  skin: ["#F6D2B5", "#E8B48F", "#C98E62", "#9A643F", "#6B4429"],
-  hair: ["Short", "Long", "Bun", "Curly", "Shaved"],
-  hairColor: ["#14151A", "#5B3A29", "#B8743A", "#D9D9D9"],
-  outfit: ["#FF7A59", "#7C5CFF", "#3D6BFF", "#FFB020", "#22C55E", "#FF5CA8"],
-  extra: ["None", "Backpack", "Cap", "Camera", "Headphones"],
-};
-/** Ready-made looks matching the skin cards in ASSETS.md section 7 (public/art/skins/N.png). */
-export const PRESETS: Look[] = [
-  { skin: 0, hair: 0, hairColor: 0, outfit: 0, extra: 1 },
-  { skin: 2, hair: 1, hairColor: 1, outfit: 1, extra: 3 },
-  { skin: 3, hair: 2, hairColor: 0, outfit: 2, extra: 4 },
-  { skin: 4, hair: 3, hairColor: 0, outfit: 3, extra: 2 },
-  { skin: 1, hair: 4, hairColor: 0, outfit: 4, extra: 0 },
-  { skin: 2, hair: 1, hairColor: 2, outfit: 5, extra: 1 },
-  { skin: 3, hair: 0, hairColor: 3, outfit: 2, extra: 3 },
-  { skin: 4, hair: 2, hairColor: 0, outfit: 0, extra: 4 },
-];
-export const DEFAULT_LOOK: Look = { skin: 2, hair: 0, hairColor: 0, outfit: 0, extra: 1 };
-export const randomLook = (): Look => ({
-  skin: Math.floor(Math.random() * LOOK.skin.length),
-  hair: Math.floor(Math.random() * LOOK.hair.length),
-  hairColor: Math.floor(Math.random() * LOOK.hairColor.length),
-  outfit: Math.floor(Math.random() * LOOK.outfit.length),
-  extra: Math.floor(Math.random() * LOOK.extra.length),
-});
+/** The 13 Kenney Mini Characters (public/models/people/character-<id>.glb). */
+export const CHARACTERS = ["female-a", "male-a", "female-b", "male-b", "female-c", "male-c", "female-d", "male-d", "female-e", "male-e", "female-f", "male-f", "male-g"];
+export type Look = { char: number };
+export const DEFAULT_LOOK: Look = { char: 0 };
+export const randomLook = (): Look => ({ char: Math.floor(Math.random() * CHARACTERS.length) });
 
 /** Deep links: "#about", "#projects", "#projects/<slug>"… open the world at that place with its panel open. */
 export function parseHash(h = location.hash): { place: PlaceId; slug: string | null } | null {
@@ -53,7 +31,7 @@ function load(): Saved {
       visited: Array.isArray(p.visited) ? p.visited.filter((id: string) => id in placeById) : [],
       found: Array.isArray(p.found) ? p.found.filter((n: unknown) => typeof n === "number" && n < SPARKS.length) : [],
       badge: !!p.badge,
-      look: p.look && typeof p.look === "object" ? { ...DEFAULT_LOOK, ...p.look } : null,
+      look: p.look && typeof p.look.char === "number" ? { char: p.look.char % CHARACTERS.length } : null,
       tourSeen: !!p.tourSeen,
       wins: Array.isArray(p.wins) ? p.wins.filter((w: unknown) => typeof w === "string") : [],
     };
@@ -214,6 +192,7 @@ export const motion = {
   x: toWorld(...HOME)[0], // avatar world position, written by the avatar, read by the camera
   z: toWorld(...HOME)[1],
   facing: 0,
+  walking: false,
   held: null as Dir | null,
   pending: null as Dir | null,
   queue: [] as Tile[],

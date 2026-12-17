@@ -1,63 +1,42 @@
-// Avatar builder: pick skin, hair, outfit and an accessory. The 3D avatar updates live and spins behind it.
-import type { CSSProperties } from "react";
-import { LOOK, PRESETS, randomLook, useGame, type Look } from "./store";
-import { hasAsset } from "./assets";
+// Character select: flip through the 13 explorers with ◀ ▶ (or the arrow keys). The 3D character spins and waves behind it.
+import { useEffect } from "react";
+import { CHARACTERS, randomLook, useGame } from "./store";
 import { Button3D } from "./UI/Button3D";
 import { PixelText } from "./UI/PixelText";
 
-type Key = keyof Look;
-const ROWS: { key: Key; label: string; kind: "swatch" | "chip" }[] = [
-  { key: "skin", label: "Skin", kind: "swatch" },
-  { key: "hair", label: "Hair", kind: "chip" },
-  { key: "hairColor", label: "Hair colour", kind: "swatch" },
-  { key: "outfit", label: "Outfit", kind: "swatch" },
-  { key: "extra", label: "Extra", kind: "chip" },
-];
-
 export function AvatarPicker() {
-  const draft = useGame((s) => s.draft);
+  const char = useGame((s) => s.draft.char);
   const setDraft = useGame((s) => s.setDraft);
   const save = useGame((s) => s.saveAvatar);
   const editing = useGame((s) => !!s.look);
+  const n = CHARACTERS.length;
+  const go = (d: number) => setDraft({ char: (char + d + n) % n });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" || e.key === "a") go(-1);
+      else if (e.key === "ArrowRight" || e.key === "d") go(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   return (
     <section className="builder" aria-labelledby="builder-h">
-      <span className="caps">Step 1 of 1</span>
-      <PixelText as="h2" id="builder-h" parts={["Make your explorer"]} />
-      {PRESETS.some((_, i) => hasAsset(`/art/skins/${i}.png`)) && (
-        <fieldset className="opt-row">
-          <legend>Pick a look</legend>
-          <div className="presets">
-            {PRESETS.map((p, i) => {
-              const src = `/art/skins/${i}.png`;
-              if (!hasAsset(src)) return null;
-              const on = (Object.keys(p) as Key[]).every((k) => p[k] === draft[k]);
-              return (
-                <button key={i} type="button" className={`preset ${on ? "on" : ""}`} aria-label={`Preset look ${i + 1}`} aria-pressed={on} onClick={() => setDraft(p)}>
-                  <img src={src} alt="" />
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      )}
-      {ROWS.map(({ key, label, kind }) => (
-        <fieldset key={key} className="opt-row">
-          <legend>{label}</legend>
-          <div className="opts">
-            {LOOK[key].map((v, i) => {
-              const on = draft[key] === i;
-              return kind === "swatch" ? (
-                <button key={v} type="button" className={`swatch ${on ? "on" : ""}`} style={{ "--sw": v } as CSSProperties} aria-label={`${label} ${i + 1}`} aria-pressed={on} onClick={() => setDraft({ ...draft, [key]: i })} />
-              ) : (
-                <button key={v} type="button" className={`opt-chip ${on ? "on" : ""}`} aria-pressed={on} onClick={() => setDraft({ ...draft, [key]: i })}>{v}</button>
-              );
-            })}
-          </div>
-        </fieldset>
-      ))}
+      <span className="caps">Choose your explorer</span>
+      <PixelText as="h2" id="builder-h" parts={["Who's exploring?"]} />
+      <div className="char-select">
+        <button type="button" className="char-arrow" aria-label="Previous explorer" onClick={() => go(-1)}>◀</button>
+        <div className="char-count" aria-live="polite">
+          <strong>Explorer {char + 1}</strong>
+          <span>of {n}</span>
+        </div>
+        <button type="button" className="char-arrow" aria-label="Next explorer" onClick={() => go(1)}>▶</button>
+      </div>
+      <div className="char-dots" aria-hidden="true">{CHARACTERS.map((_, i) => <i key={i} className={i === char ? "on" : ""} />)}</div>
       <div className="builder-cta">
         <Button3D variant="light" onClick={() => setDraft(randomLook())}>🎲 Surprise me</Button3D>
-        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save look" : "Start exploring"} <span aria-hidden="true">▸</span></Button3D>
+        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <span aria-hidden="true">▸</span></Button3D>
       </div>
     </section>
   );

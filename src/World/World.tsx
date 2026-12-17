@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Island } from "./Island";
@@ -68,7 +68,9 @@ export default function World() {
         <circleGeometry args={[90, 48]} />
       </mesh>
       <Island />
-      <Decor />
+      <Suspense fallback={null}>
+        <Decor />
+      </Suspense>
       <Sparks />
       {places.map((p) => (
         <Place key={p.id} place={p} />

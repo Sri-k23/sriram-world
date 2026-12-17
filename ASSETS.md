@@ -97,25 +97,8 @@ These follow the order of `personality` in `content.ts`. If you reorder that lis
 
 ---
 
-## 7. Explorer skins: visitor avatars (8 presets)
-Shown as **preset cards in the avatar builder**, so a visitor can pick a ready-made look with one tap, then fine-tune it. Each preset maps to the builder's options (skin, hair, outfit colour, extra), so the 3D walker matches its card.
-
-Use the 3D style block above, then add:
-
-> Full-body chunky toy character, about 2.5 heads tall, standing in a friendly three-quarter pose, waving slightly. Big round head, simple dot eyes and a small smile, smooth matte skin, soft cloth hoodie with visible fabric folds, chunky sneakers with stitching detail. More realistic materials than a flat toy (subtle skin subsurface glow, fabric texture, rubber soles), still stylised and cute. 1024×1024, transparent background, whole body in frame, the same size and position in every image.
-
-Then describe each one:
-
-| File | Character |
-|---|---|
-| `public/art/skins/0.png` | light skin, short black hair, coral `#FF7A59` hoodie, blue backpack |
-| `public/art/skins/1.png` | medium skin, long dark-brown hair, violet `#7C5CFF` hoodie, film camera on a strap |
-| `public/art/skins/2.png` | medium-brown skin, black hair in a top bun, blue `#3D6BFF` hoodie, pink headphones |
-| `public/art/skins/3.png` | deep-brown skin, short curly black hair, amber `#FFB020` hoodie, matching cap |
-| `public/art/skins/4.png` | light-medium skin, shaved head, green `#22C55E` hoodie, no accessory |
-| `public/art/skins/5.png` | medium skin, copper-brown long hair, pink `#FF5CA8` hoodie, blue backpack |
-| `public/art/skins/6.png` | brown skin, grey short hair (a cheerful grandparent), blue hoodie, camera |
-| `public/art/skins/7.png` | deep-brown skin, black bun, coral hoodie, headphones |
+## 7. Explorer skins: done with 3D models
+Not needed any more: visitors now pick one of 13 animated 3D explorers (Kenney Mini Characters, CC0) in the builder.
 
 ---
 
@@ -143,8 +126,8 @@ These are **seamless, tileable** square textures wrapped onto the 3D streets, gr
 
 ---
 
-## A note on fully realistic 3D
-ChatGPT makes flat images, so it can't produce the 3D models themselves. The art above makes the island look more real through textures, the sky and skin cards. If you also want realistic **3D** people, trees and buildings, the next step is free low-poly 3D model packs (CC0 licence, for example Kenney or Quaternius). That would add downloads, so it needs your go-ahead first.
+## 3D models in use
+Free CC0 packs by Kenney (kenney.nl), in `public/models` (licence in `LICENSE-kenney.txt`): Mini Characters (the 13 explorers, with walk/idle/wave animations), City Kit Suburban (8 houses, 4 colour palettes) and Nature Kit (trees, palms, bushes, flowers). Your branded shopfronts and rooftop landmarks stay hand-built.
 
 ## Checklist
 - [ ] Avatar turnaround 0–5 + wave
@@ -153,6 +136,5 @@ ChatGPT makes flat images, so it can't produce the 3D models themselves. The art
 - [ ] 5 Aha icons
 - [ ] 3 small icons
 - [ ] og.png
-- [ ] 8 explorer skins
 - [ ] 7 textures
 - [ ] sky.png

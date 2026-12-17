@@ -96,3 +96,14 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - Arcade Pier (new 7th place, `places.ts` `arcade` at [13,9], arcade-cabinet landmark): tic-tac-toe vs a light AI and Snakes & Ladders vs the computer (`src/Games/`). First win of each = +15 XP, Brilliant-style result bar with "Why?". The badge now needs 7 stamps.
 - Removed the desktop key-hint card.
 - ASSETS.md sections 7–9: 8 explorer skin cards, 7 seamless textures, sky. Textures and sky are NOT wired yet (wire when files land). Realistic 3D models would need CC0 GLB packs (Kenney/Quaternius): needs Sriram's OK.
+
+## Session 7b: Real 3D models (Kenney CC0), 17 Dec 2026 ✅ local + GitHub, not deployed
+- `public/models` holds 4.2 MB of Kenney CC0 models, only the ones used; the licence is in `public/models/LICENSE-kenney.txt`. The Kenney zips stay in Sriram's Downloads.
+  - people/: 13 Mini Characters (about 240 KB each, only the chosen one loads)
+  - houses/: 8 suburban houses plus 4 palette textures, rotated for roof variety
+  - nature/: trees, palm, bush, flowers
+- `src/World/Models.tsx`: a `Model` component that clones a cached glTF and takes an optional `skin` palette swap. Everything is preloaded when the World chunk loads, and Decor sits in Suspense so the city never waits on it.
+- Avatar (`src/World/Avatar.tsx`) uses the chosen character's walk, idle and wave ("emote-yes") animations. The squash-and-stretch hop is gone.
+- The builder is now a game-style character select: ◀ ▶ or the arrow keys, 13 explorers, and "Surprise me". `Look` is just `{ char }`. Older saved looks reset, so those visitors pick a character again.
+- Still primitives: shopfronts, rooftop landmarks, food cart, boat, discs. These stay because they carry the brand colours and signs.
+- Ideas for later: the commercial pack (in Downloads) for a skyline, and swapping the shop bodies for commercial buildings if wanted.

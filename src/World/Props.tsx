@@ -2,27 +2,10 @@ import { useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
+import { BUSH, FLOWERS, HOUSE_SKINS, HOUSE_TYPES, Model, PALM, TREE_TYPES } from "./Models";
 import { FOOD_CART, HOUSES, PALMS, SPARKS, TREES, toWorld } from "./grid";
 import { useGame } from "../store";
 import { toon, reducedMotion } from "./toon";
-
-function Palm({ tile }: { tile: [number, number] }) {
-  const [x, z] = toWorld(...tile);
-  return (
-    <group position={[x, 0, z]}>
-      {[0, 1, 2, 3].map((i) => (
-        <mesh key={i} position={[i * 0.03, 0.12 + i * 0.22, 0]} material={toon(i % 2 ? "#B57A45" : "#C98A55")}>
-          <cylinderGeometry args={[0.07 - i * 0.008, 0.08 - i * 0.008, 0.22, 8]} />
-        </mesh>
-      ))}
-      {[0, 1, 2, 3, 4].map((i) => (
-        <mesh key={i} position={[0.1, 0.95, 0]} rotation={[0, (i / 5) * Math.PI * 2, 0.5]} material={toon(i % 2 ? "#2FAE5A" : "#3CC46A")}>
-          <boxGeometry args={[0.6, 0.04, 0.16]} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
 
 // Street-food cart (chai/biryani) with a striped canopy and a pot.
 function FoodCart({ tile }: { tile: [number, number] }) {
@@ -79,55 +62,8 @@ function Boat() {
   );
 }
 
-const WALLS = ["#FFD9C7", "#D7E3FF", "#FFF1C9", "#D9F5E0", "#F3DCFF", "#FFE0EC"];
-const ROOFS = ["#FF8A6B", "#6E8BFF", "#FFB020", "#3CC46A", "#A77BFF", "#FF6FA8"];
-
-// Pastel town house: wall, flat roof slab, door, window, and a roof box on some.
-function House({ tile, i }: { tile: [number, number]; i: number }) {
-  const [x, z] = toWorld(...tile);
-  const h = 0.7 + ((i * 7) % 3) * 0.22;
-  const k = (i * 5) % 6;
-  return (
-    <group position={[x, 0, z]}>
-      <RoundedBox args={[0.88, h, 0.8]} radius={0.05} position-y={h / 2} material={toon(WALLS[k])} />
-      <mesh position-y={h + 0.04} material={toon(ROOFS[k])}>
-        <boxGeometry args={[0.96, 0.1, 0.88]} />
-      </mesh>
-      <mesh position={[-0.2, 0.17, 0.405]} material={toon(ROOFS[k])}>
-        <boxGeometry args={[0.18, 0.34, 0.02]} />
-      </mesh>
-      <mesh position={[0.17, h - 0.26, 0.405]} material={toon("#FFFFFF")}>
-        <boxGeometry args={[0.3, 0.22, 0.02]} />
-      </mesh>
-      <mesh position={[0.17, h - 0.26, 0.41]} material={toon("#9CC4FF")}>
-        <boxGeometry args={[0.24, 0.16, 0.02]} />
-      </mesh>
-      {i % 2 === 0 && (
-        <mesh position={[0.2, h + 0.19, -0.15]} material={toon("#FFFFFF")}>
-          <boxGeometry args={[0.22, 0.2, 0.22]} />
-        </mesh>
-      )}
-    </group>
-  );
-}
-
-function Tree({ tile, i }: { tile: [number, number]; i: number }) {
-  const [x, z] = toWorld(...tile);
-  const s = 0.85 + (i % 3) * 0.12;
-  return (
-    <group position={[x, 0, z]} scale={s} rotation-y={i}>
-      <mesh position-y={0.2} material={toon("#B57A45")}>
-        <cylinderGeometry args={[0.06, 0.08, 0.4, 8]} />
-      </mesh>
-      <mesh position-y={0.62} material={toon("#3CC46A")}>
-        <icosahedronGeometry args={[0.36, 0]} />
-      </mesh>
-      <mesh position={[0.1, 0.92, 0.05]} material={toon("#55D67F")}>
-        <icosahedronGeometry args={[0.22, 0]} />
-      </mesh>
-    </group>
-  );
-}
+/** Scatter decoration: bushes and flowers on a few open lawn tiles. */
+const BUSHES: [number, number][] = [[6, 4], [12, 4], [0, 8], [8, 7], [12, 10], [6, 11], [2, 7]];
 
 // A hidden spark: a spinning bolt-yellow gem that reveals a fun fact when you walk onto it.
 function Spark({ tile, i }: { tile: [number, number]; i: number }) {
@@ -162,9 +98,27 @@ export function Sparks() {
 export function Decor() {
   return (
     <>
-      {HOUSES.map((t, i) => <House key={`h${i}`} tile={t} i={i} />)}
-      {TREES.map((t, i) => <Tree key={`t${i}`} tile={t} i={i} />)}
-      {PALMS.map((t, i) => <Palm key={`p${i}`} tile={t} />)}
+      {HOUSES.map((t, i) => {
+        const [x, z] = toWorld(...t);
+        return <Model key={`h${i}`} url={HOUSE_TYPES[(i * 5) % HOUSE_TYPES.length]} skin={HOUSE_SKINS[i % HOUSE_SKINS.length]} position={[x, 0, z]} scale={0.72} />;
+      })}
+      {TREES.map((t, i) => {
+        const [x, z] = toWorld(...t);
+        return <Model key={`t${i}`} url={TREE_TYPES[i % TREE_TYPES.length]} position={[x, 0, z]} rotation-y={i * 1.7} scale={0.55 + (i % 3) * 0.06} />;
+      })}
+      {PALMS.map((t, i) => {
+        const [x, z] = toWorld(...t);
+        return <Model key={`p${i}`} url={PALM} position={[x, 0, z]} rotation-y={i * 2} scale={0.8} />;
+      })}
+      {BUSHES.map((t, i) => {
+        const [x, z] = toWorld(...t);
+        return (
+          <group key={`b${i}`} position={[x + 0.3, 0, z - 0.3]}>
+            <Model url={BUSH} scale={1.1} rotation-y={i} />
+            <Model url={FLOWERS[i % FLOWERS.length]} position={[-0.25, 0, 0.3]} scale={1.4} />
+          </group>
+        );
+      })}
       <FoodCart tile={FOOD_CART} />
       <Boat />
     </>
