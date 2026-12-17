@@ -663,6 +663,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .typed .type-rest { visibility: hidden; }
 /* zero-width inline anchor (no line-break opportunity, so lines never reflow); the block is drawn over the next letter slot */
 .typed .type-cursor { position: relative; }
+.typed .type-glue { white-space: nowrap; }
 .typed .type-cursor::after { content: ""; position: absolute; left: 0.04em; bottom: -0.06em; width: 0.5em; height: 0.82em; background: currentColor; animation: blink 1s steps(1) infinite; }
 .typed .type-cursor:not(.done)::after { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }

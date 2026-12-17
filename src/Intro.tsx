@@ -119,9 +119,23 @@ function TypedHeadline() {
         left -= p.t.length;
         return (
           <span key={i} style={p.c ? { color: p.c } : undefined} aria-hidden="true">
-            {p.t.slice(0, shown)}
-            {cursorHere && <i className={`type-cursor ${n >= HEADLINE_TEXT.length ? "done" : ""}`} />}
-            <span className="type-rest">{p.t.slice(shown)}</span>
+            {cursorHere ? (
+              <>
+                {/* the cursor is glued to its neighbouring letter (nowrap) so it can never wrap onto a line of its own */}
+                {p.t.slice(0, Math.max(0, shown - 1))}
+                <span className="type-glue">
+                  {shown > 0 ? p.t[shown - 1] : null}
+                  <i className={`type-cursor ${n >= HEADLINE_TEXT.length ? "done" : ""}`} />
+                  {shown === 0 && <span className="type-rest">{p.t[0]}</span>}
+                </span>
+                <span className="type-rest">{p.t.slice(shown === 0 ? 1 : shown)}</span>
+              </>
+            ) : (
+              <>
+                {p.t.slice(0, shown)}
+                <span className="type-rest">{p.t.slice(shown)}</span>
+              </>
+            )}
           </span>
         );
       })}
