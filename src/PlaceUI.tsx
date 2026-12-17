@@ -4,7 +4,7 @@ import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
 import { PixelText } from "./UI/PixelText";
 import { Arcade } from "./Games/Arcade";
-import { useGame, XP_STAMP } from "./store";
+import { isLocked, useGame, useXP, XP_STAMP } from "./store";
 import { placeById, type PlaceId } from "./places";
 import { LevelBanner } from "./UI/LevelBanner";
 import { BottomSheet } from "./UI/BottomSheet";
@@ -16,23 +16,41 @@ export function PlaceSheet() {
   const id = useGame((s) => s.activePlace);
   const panel = useGame((s) => s.openPanel || s.aha !== null || s.tour !== null);
   const interact = useGame((s) => s.interact);
+  const locked = useGame((s) => !!id && isLocked(id, s));
+  const nudge = useGame((s) => s.lockNudge);
+  const xp = useXP();
   const p = id ? placeById[id] : null;
+  const need = p?.unlockXP ?? 0;
   return (
     <>
-      <div className="sr-only" aria-live="polite">{p ? `You're at ${p.name}: ${p.section}. Press Enter to open.` : ""}</div>
+      <div className="sr-only" aria-live="polite">{p ? (locked ? `${p.name} is locked. It opens at ${need} XP; you have ${xp}.` : `You're at ${p.name}: ${p.section}. Press Enter to open.`) : ""}</div>
       {p && !panel && (
         <>
           <LevelBanner className="banner-top" level={p.level} title={p.name} accent={p.accent} base={p.base} />
-          <BottomSheet
-            key={p.id}
-            label={p.section}
-            title={p.name}
-            accent={p.accent}
-            base={p.base}
-            action={<><span className="k-touch tap-hint">Tap <b>A</b> to enter</span><Button3D accent={p.accent} base={p.base} onClick={interact}>Enter <EnterKey /></Button3D></>}
-          >
-            <p>{teasers[p.id]}</p>
-          </BottomSheet>
+          {locked ? (
+            <BottomSheet
+              key={`${p.id}-locked`}
+              label={`🔒 Locked · opens at ${need} XP`}
+              title={p.name}
+              accent={p.accent}
+              base={p.base}
+              action={<span className={`lock-meter ${nudge ? "shake" : ""}`} key={nudge}><span className="lock-bar"><i style={{ width: `${Math.min(100, (xp / need) * 100)}%` }} /></span><b>{xp} / {need} XP</b></span>}
+            >
+              <p>{teasers[p.id]}</p>
+              <p className="lock-hint">Earn {need - xp} more XP to open it: get stamps at open shops (+20) and find hidden sparks (+10).</p>
+            </BottomSheet>
+          ) : (
+            <BottomSheet
+              key={p.id}
+              label={p.section}
+              title={p.name}
+              accent={p.accent}
+              base={p.base}
+              action={<><span className="k-touch tap-hint">Tap <b>A</b> to enter</span><Button3D accent={p.accent} base={p.base} onClick={interact}>Enter <EnterKey /></Button3D></>}
+            >
+              <p>{teasers[p.id]}</p>
+            </BottomSheet>
+          )}
         </>
       )}
     </>

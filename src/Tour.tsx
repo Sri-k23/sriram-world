@@ -21,13 +21,13 @@ const STEPS: Step[] = [
   },
   ...ROUTE.map((id, i): Step => ({
     place: id,
-    caps: placeById[id].section,
+    caps: placeById[id].section + (placeById[id].unlockXP ? ` · 🔒 opens at ${placeById[id].unlockXP} XP` : ""),
     title: placeById[id].name,
     body: teasers[id] + (i === 0 ? ` Stand on the coloured disc and ${coarse ? "tap A" : "press Enter"} to step inside any shop.` : ""),
   })),
   {
     title: "Map, stamps and sparks",
-    body: `Open the map to walk anywhere in one tap. Every shop you enter stamps your passport: collect all ${places.length} for a badge. Glowing gems hide around the streets too.`,
+    body: `Open the map to walk anywhere in one tap. Every shop you enter stamps your passport (+20 XP) and glowing sparks hide around the streets (+10 XP). Locked shops open as your XP grows: collect all ${places.length} stamps for a badge.`,
     target: ".chip-btn",
   },
 ];

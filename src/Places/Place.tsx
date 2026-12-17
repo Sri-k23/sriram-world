@@ -4,7 +4,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { toWorld } from "../World/grid";
 import { toon, reducedMotion } from "../World/toon";
-import { travelTo, useGame } from "../store";
+import { isLocked, travelTo, useGame } from "../store";
 import type { Place as PlaceT } from "../places";
 import { Landmark } from "./Landmarks";
 
@@ -64,6 +64,7 @@ function ShopFront({ place }: { place: PlaceT }) {
 export function Place({ place }: { place: PlaceT }) {
   const active = useGame((s) => s.activePlace === place.id);
   const visited = useGame((s) => s.visited.includes(place.id));
+  const locked = useGame((s) => isLocked(place.id, s));
   const building = useGame((s) => s.phase === "avatar"); // keep the builder close-up clean
   const marker = useRef<THREE.Group>(null!);
   const lm = useRef<THREE.Group>(null!);
@@ -99,7 +100,7 @@ export function Place({ place }: { place: PlaceT }) {
       <mesh position-y={0.06} material={toon(place.base)}>
         <cylinderGeometry args={[0.46, 0.46, 0.12, 32]} />
       </mesh>
-      <mesh position-y={0.15} material={toon(place.accent)}>
+      <mesh position-y={0.15} material={toon(locked ? "#B9BECB" : place.accent)}>
         <cylinderGeometry args={[0.44, 0.44, 0.1, 32]} />
       </mesh>
       <mesh position-y={DISC_TOP + 0.001} rotation-x={-Math.PI / 2} material={toon("#ffffff")}>
@@ -113,9 +114,18 @@ export function Place({ place }: { place: PlaceT }) {
       {/* floating marker: shown on the place you're at and on every place not stamped yet */}
       {!building && (active || !visited) && (
         <group ref={marker} position-y={1.2}>
-          <mesh rotation-x={Math.PI} material={toon(place.accent)}>
-            <coneGeometry args={[0.12, 0.22, 4]} />
-          </mesh>
+          {locked ? (
+            /* padlock: gold body + steel shackle */
+            <group scale={0.9}>
+              <mesh material={toon("#FFB020")}><boxGeometry args={[0.3, 0.24, 0.12]} /></mesh>
+              <mesh position-y={0.12} material={toon("#8A90A0")}><torusGeometry args={[0.09, 0.028, 8, 16, Math.PI]} /></mesh>
+              <mesh position={[0, -0.01, 0.065]} material={toon("#7A5200")}><cylinderGeometry args={[0.03, 0.03, 0.02, 12]} /></mesh>
+            </group>
+          ) : (
+            <mesh rotation-x={Math.PI} material={toon(place.accent)}>
+              <coneGeometry args={[0.12, 0.22, 4]} />
+            </mesh>
+          )}
         </group>
       )}
       {place.shop ? (

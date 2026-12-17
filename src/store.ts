@@ -21,6 +21,12 @@ export function parseHash(h = location.hash): { place: PlaceId; slug: string | n
   return section in placeById ? { place: section as PlaceId, slug: slug || null } : null;
 }
 
+// ---- XP and shop locks ----
+type Progress = { visited: PlaceId[]; found: number[]; wins: string[] };
+export const xpOf = (s: Progress) => s.visited.length * XP_STAMP + s.found.length * XP_SPARK + s.wins.length * XP_WIN;
+/** A shop is locked until you have its XP (a shop you've already been inside stays open). */
+export const isLocked = (id: PlaceId, s: Progress) => !s.visited.includes(id) && xpOf(s) < (placeById[id].unlockXP ?? 0);
+
 // ---- Saved progress (stamps, sparks, badge) ----
 const KEY = "sw.progress";
 type Saved = { visited: PlaceId[]; found: number[]; badge: boolean; look: Look | null; tourSeen: boolean; wins: string[] };
@@ -61,6 +67,8 @@ type GameState = Saved & {
   setMap: (open: boolean) => void;
   toast: { title: string; xp: number; id?: PlaceId } | null;
   aha: number | null;         // index of the spark just found
+  unlocks: PlaceId[];         // shops just unlocked, announced one by one once nothing else is open
+  lockNudge: number;          // bumps when you try to enter a locked shop (the sheet shakes)
   badgeOpen: boolean;
   tile: Tile;                 // tile the avatar last arrived on
   activePlace: PlaceId | null; // place the avatar is standing on
@@ -131,6 +139,8 @@ export const useGame = create<GameState>((set, get) => {
     setMap: (mapOpen) => set({ mapOpen }),
     toast: null,
     aha: null,
+    unlocks: [],
+    lockNudge: 0,
     badgeOpen: false,
     tile: HOME,
     activePlace: "home",
@@ -148,6 +158,7 @@ export const useGame = create<GameState>((set, get) => {
     interact: () => {
       const p = get().activePlace;
       if (!p || get().openPanel || get().tour !== null) return; // no entering shops while the tour runs
+      if (isLocked(p, get())) { set({ lockNudge: get().lockNudge + 1 }); return; }
       set({ openPanel: p, caseSlug: null, justStamped: null });
       visit(p);
     },
@@ -176,7 +187,16 @@ export const useGame = create<GameState>((set, get) => {
   };
 });
 
-export const useXP = () => useGame((s) => s.visited.length * XP_STAMP + s.found.length * XP_SPARK + s.wins.length * XP_WIN);
+export const useXP = () => useGame(xpOf);
+
+// Announce each shop the moment your XP opens it.
+let wasLocked = places.filter((p) => isLocked(p.id, useGame.getState())).map((p) => p.id);
+useGame.subscribe((s) => {
+  const nowOpen = wasLocked.filter((id) => !isLocked(id, s));
+  if (!nowOpen.length) return;
+  wasLocked = wasLocked.filter((id) => !nowOpen.includes(id));
+  useGame.setState({ unlocks: [...s.unlocks, ...nowOpen] });
+});
 
 // Keep the URL shareable: an open panel is reflected in the hash.
 useGame.subscribe((s, p) => {

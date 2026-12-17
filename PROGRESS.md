@@ -148,3 +148,9 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - The About panel now shows Sriram's own portrait (public/art/about/me.jpg) and a fan of 4 travel photos in place of the numbered interest tiles.
 - "Tools" is renamed "Stack" and is now an endless logo carousel that pauses on hover and goes static for reduced motion. Logos come from Simple Icons (CC0). Jitter, Whimsical, Balsamiq and Adobe Illustrator aren't in Simple Icons, so they show monogram badges.
 - The Enter chips now show the ↵ symbol only.
+
+## Session 8: XP-locked shops, 17 Dec 2026
+- About and Contact are always open. Projects opens at 40 XP, Experience at 60, Testimonials at 90 and the Arcade at 120 (`unlockXP` in places.ts). XP comes from stamps (+20), sparks (+10) and wins (+15). A shop you've already been inside never re-locks.
+- Locked shops: a grey disc with a gold padlock in 3D, a padlock and "opens at N XP" on the map, and a sheet with an XP progress bar (Enter shakes it instead of opening). The tour card shows the lock too.
+- When XP crosses a threshold, an "Unlocked" card appears (queued until no panel, spark card or toast is open) with a Walk there button.
+- Deep links (#projects/...) still open directly, so shared case-study links keep working.

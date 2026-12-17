@@ -3,7 +3,7 @@ import { useKeyboard } from "./useKeyboard";
 import { useGame } from "./store";
 import { PlacePanel, PlaceSheet } from "./PlaceUI";
 import { Loader, Opener } from "./Intro";
-import { Aha, Badge, MapOverlay, Toast, TopBar } from "./Hud";
+import { Aha, Badge, MapOverlay, Toast, TopBar, UnlockToast } from "./Hud";
 import { DPad } from "./UI/DPad";
 import { AvatarPicker } from "./AvatarPicker";
 import { Tour } from "./Tour";
@@ -33,6 +33,7 @@ export default function App() {
           <PlacePanel />
           <MapOverlay />
           <Toast />
+          <UnlockToast />
           <Badge />
         </>
       )}

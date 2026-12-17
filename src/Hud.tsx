@@ -1,6 +1,7 @@
 // Heads-up display: XP pill, map, and the reward moments (stamp toast, "Aha!" card, World Explorer badge).
 import { useEffect, useMemo, type CSSProperties } from "react";
-import { travelTo, useGame, useXP, XP_SPARK } from "./store";
+import { isLocked, travelTo, useGame, useXP, XP_SPARK } from "./store";
+import { placeById } from "./places";
 import { places, type Place } from "./places";
 import { profile } from "./content";
 import { COLS, ROWS, HOUSES, SPARKS, isRoad, landTiles, placeFootprint } from "./World/grid";
@@ -39,6 +40,7 @@ export function MapOverlay() {
   const tile = useGame((s) => s.tile);
   const visited = useGame((s) => s.visited);
   const found = useGame((s) => s.found.length);
+  const locked = useGame((s) => places.filter((p) => isLocked(p.id, s)).map((p) => p.id).join(",")).split(",");
   if (!open) return null;
   return (
     <div className="scrim" onClick={(e) => e.target === e.currentTarget && setMap(false)}>
@@ -56,6 +58,7 @@ export function MapOverlay() {
               <g key={p.id} onClick={() => go(p)} style={{ cursor: "pointer" }}>
                 <rect x={f[0][0] + 0.08} y={f[0][1] + 0.1} width={f.length - 0.16} height={0.8} rx={0.2} fill={p.accent} stroke={p.base} strokeWidth={0.08} />
                 <circle cx={p.tile[0] + 0.5} cy={p.tile[1] + 0.5} r={0.42} fill={visited.includes(p.id) ? p.accent : "#fff"} stroke={p.base} strokeWidth={0.12} />
+                {locked.includes(p.id) && <text x={p.tile[0] + 0.5} y={p.tile[1] + 0.68} fontSize={0.5} textAnchor="middle">🔒</text>}
                 {visited.includes(p.id) && <path d={`M${p.tile[0] + 0.3} ${p.tile[1] + 0.52}l.14.14.28-.3`} fill="none" stroke="#fff" strokeWidth={0.1} strokeLinecap="round" />}
               </g>
             );
@@ -66,8 +69,8 @@ export function MapOverlay() {
           {places.map((p) => (
             <li key={p.id}>
               <button type="button" className="map-row" style={{ "--accent": p.accent, "--accent-base": p.base } as CSSProperties} onClick={() => go(p)}>
-                <i className={visited.includes(p.id) ? "disc done" : "disc"} aria-hidden="true">{visited.includes(p.id) ? "✓" : ""}</i>
-                <span><b>{p.section}</b><small>{p.name}{visited.includes(p.id) ? " · stamped" : ""}</small></span>
+                <i className={visited.includes(p.id) ? "disc done" : locked.includes(p.id) ? "disc locked" : "disc"} aria-hidden="true">{visited.includes(p.id) ? "✓" : locked.includes(p.id) ? "🔒" : ""}</i>
+                <span><b>{p.section}</b><small>{p.name}{visited.includes(p.id) ? " · stamped" : locked.includes(p.id) ? ` · opens at ${p.unlockXP} XP` : ""}</small></span>
                 <span className="go">Walk there →</span>
               </button>
             </li>
@@ -79,6 +82,26 @@ export function MapOverlay() {
           <Button3D variant="light" onClick={() => useGame.getState().editAvatar()}>Change my avatar</Button3D>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** "Unlocked!" card, shown once nothing else is open, one shop at a time. */
+export function UnlockToast() {
+  const id = useGame((s) => s.unlocks[0] ?? null);
+  const busy = useGame((s) => !!s.openPanel || s.aha !== null || s.badgeOpen || s.tour !== null || s.mapOpen || !!s.toast);
+  useEffect(() => {
+    if (!id || busy) return;
+    const t = setTimeout(() => useGame.setState((s) => ({ unlocks: s.unlocks.slice(1) })), 3400);
+    return () => clearTimeout(t);
+  }, [id, busy]);
+  if (!id || busy) return null;
+  const p = placeById[id];
+  return (
+    <div className="unlock-toast" role="status" key={id} style={{ "--accent": p.accent, "--accent-base": p.base } as CSSProperties}>
+      <span className="unlock-icon" aria-hidden="true">🔓</span>
+      <span><span className="caps">Unlocked · {p.section}</span><b>{p.name} is open</b></span>
+      <button type="button" className="unlock-go" onClick={() => { useGame.setState((s) => ({ unlocks: s.unlocks.slice(1) })); travelTo(p.tile); }}>Walk there →</button>
     </div>
   );
 }
