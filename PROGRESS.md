@@ -143,3 +143,8 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 ## Session 7h: Tour guards, 17 Dec 2026
 - While the tour runs, `interact()` is blocked, so no entering shops (Enter, Space or the A button). `setTour` refuses to start while a place is open.
 - Tour.tsx has a capture-phase key handler: Enter anywhere means Next, held-down repeats are ignored, and Space outside the card is swallowed. After the last step the tour closes for good (`tourSeen`), and Enter works normally again.
+
+## Session 7i: About photos and Stack, 17 Dec 2026
+- The About panel now shows Sriram's own portrait (public/art/about/me.jpg) and a fan of 4 travel photos in place of the numbered interest tiles.
+- "Tools" is renamed "Stack" and is now an endless logo carousel that pauses on hover and goes static for reduced motion. Logos come from Simple Icons (CC0). Jitter, Whimsical, Balsamiq and Adobe Illustrator aren't in Simple Icons, so they show monogram badges.
+- The Enter chips now show the ↵ symbol only.

@@ -26,3 +26,5 @@
 	• Twitter:	 twitter.com/KenneyNL
 	• BlueSky:	 kenney.bsky.social
 	• Instagram: instagram.com/kenney_nl
+---
+public/art/stack/*.svg: brand logos from Simple Icons (https://simpleicons.org), CC0. Trademarks belong to their owners; shown only to name tools used.

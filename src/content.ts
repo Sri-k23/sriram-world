@@ -60,6 +60,14 @@ export const profile = {
     "Dancing and 2000s/2010s Bollywood music",
     "Speaks English, Hindi, Telugu, Arabic and German",
   ],
+  // Photos in the About panel: a portrait, then a fan of travel photos (public/art/about).
+  photo: { src: "/art/about/me.jpg", alt: "Sriram smiling on a boat deck with a lit-up city skyline behind" },
+  travel: [
+    { src: "/art/about/travel-1.jpg", alt: "Sriram in sunglasses on a bridge, tall towers and birds behind" },
+    { src: "/art/about/travel-2.jpg", alt: "A tower lit up in red with yellow stars at night" },
+    { src: "/art/about/travel-3.jpg", alt: "Sriram on a green hilltop above the sea" },
+    { src: "/art/about/travel-4.jpg", alt: "Calm blue sea and a far-off city skyline seen over bushes" },
+  ],
   // "Hello" in each language above, cycled in the About panel.
   greetings: ["Hello", "नमस्ते", "నమస్తే", "مرحبا", "Hallo"],
   capabilities: [

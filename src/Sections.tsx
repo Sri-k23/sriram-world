@@ -86,28 +86,52 @@ function Greeting() {
   );
 }
 
+/** Logos for the Stack carousel (Simple Icons, CC0). Tools without one there get a monogram. */
+const STACK_LOGO: Record<string, string> = {
+  Figma: "figma", Framer: "framer", Cursor: "cursor", Notion: "notion", Miro: "miro", GitHub: "github", Vercel: "vercel",
+};
+const monogram = (name: string) => (name === "Adobe Illustrator" ? "Ai" : name.slice(0, 2));
+
+function StackItem({ name }: { name: string }) {
+  const logo = STACK_LOGO[name];
+  return (
+    <li className="stack-item">
+      {logo
+        ? <i className="stack-logo" style={{ "--logo": `url(/art/stack/${logo}.svg)` } as CSSProperties} aria-hidden="true" />
+        : <i className="stack-logo mono" aria-hidden="true">{monogram(name)}</i>}
+      {name}
+    </li>
+  );
+}
+
+/** Tools scrolling past in an endless loop (the list is drawn twice so the seam never shows). */
+function StackMarquee() {
+  return (
+    <div className="marquee" aria-label={`Stack: ${profile.stack.join(", ")}`}>
+      <ul className="marquee-track" aria-hidden="true">
+        {[...profile.stack, ...profile.stack].map((x, i) => <StackItem key={i} name={x} />)}
+      </ul>
+    </div>
+  );
+}
+
 export function About() {
   return (
     <div className="stack" style={accentVars("about")}>
       <div className="about-top">
-        <Art src={art.avatar(0)} className="about-avatar" />
+        <img className="about-photo" src={profile.photo.src} alt={profile.photo.alt} />
         <Greeting />
       </div>
       <p className="lead">{profile.headline}</p>
       <p>{profile.bio}</p>
       <p><T text={profile.outsideWork} /></p>
-      <ul className="tiles">
-        {profile.personality.map((x, i) => (
-          <li key={x} className="tile">
-            <Art src={art.personality(i)} className="tile-art" fallback={<i className="tile-dot" aria-hidden="true">{i + 1}</i>} />
-            <span><T text={x} /></span>
-          </li>
-        ))}
+      <ul className="photo-fan">
+        {profile.travel.map((x) => <li key={x.src}><img src={x.src} alt={x.alt} loading="lazy" /></li>)}
       </ul>
       <h3>What I do</h3>
       <ul className="chips">{profile.capabilities.map((x) => <li key={x}>{x}</li>)}</ul>
-      <h3>Tools</h3>
-      <ul className="chips">{profile.stack.map((x) => <li key={x}>{x}</li>)}</ul>
+      <h3>Stack</h3>
+      <StackMarquee />
     </div>
   );
 }
