@@ -31,3 +31,7 @@
 **Known issues:** the 3D chunk is ~930 KB raw / 245 KB gzip (three + R3F + drei; lazy-loaded, so the shell is fast). The temporary `.status` pill in App.tsx is a placeholder for LevelBanner + BottomSheet. Press-and-hold was tested by code path, not on a real phone. TS is v7 and Vite v8 (latest at install).
 
 **Next — Session 3:** BottomSheet + LevelBanner (replace `.status` pill), place panels driven by `openPanel`, projects cards + shared case-study layout, recruiter fast-path page + "Skip to portfolio" chip, hash deep links, meta/OG tags, README, Vercel deploy.
+
+**Note for later sessions (from Sriram):** UI skills from https://www.ui-skills.com/ may be used. Good fits for polish (session 4 / Later): `improve-animations` (emilkowalski, read-only audit) and `better-ui` (jakubkrehel). The local `make-interfaces-feel-better` skill already covers similar ground. Skip the liquid-glass/refraction WebGL skills and `3d-high-poly-models` (perf budget, primitives-only rule). `3d-falling-leaves` and `3d-four-seasons` are ambient life, which is "Later" scope.
+
+**Session 2 add-on:** Sriram's backdrops (made in ChatGPT) added as `public/bg/desktop.webp` and `public/bg/mobile.webp` (portrait screens) and used as the `.world` CSS background. The 3D water disc was removed; the island sits on the backdrop sea. Skills `improve-animations` and `better-ui` are now installed.

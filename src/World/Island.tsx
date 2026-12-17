@@ -45,13 +45,6 @@ export function Island() {
       <instancedMesh ref={soil} args={[undefined, undefined, landTiles.length]} material={toon("#E0B07A")}>
         <boxGeometry args={[0.98, 0.7, 0.98]} />
       </instancedMesh>
-      {/* water: pale disc with a darker rim, Brilliant-style */}
-      <mesh position={[0, -1.05, 0]} material={toon("#7CC4F2")}>
-        <cylinderGeometry args={[8.6, 8.6, 0.3, 48]} />
-      </mesh>
-      <mesh position={[0, -0.95, 0]} material={toon("#A8DBFF")}>
-        <cylinderGeometry args={[8.3, 8.3, 0.3, 48]} />
-      </mesh>
     </group>
   );
 }
