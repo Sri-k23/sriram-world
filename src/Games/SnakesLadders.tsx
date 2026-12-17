@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button3D } from "../UI/Button3D";
 import { Result } from "./Result";
 import { Die3D } from "./Die3D";
+import { EnterKey } from "../UI/EnterKey";
 import { hasAsset } from "../assets";
 
 /** Snake art from ASSETS.md section 10: drawn head at the top, tail at the bottom, 2:3 portrait, transparent. */
@@ -73,6 +74,19 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
     setBusy(false);
   }
 
+  // Enter or Space rolls on your turn, no clicking needed
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== "Enter" && e.key !== " ") || turn !== 0 || busy || win !== null) return;
+      const t = e.target as HTMLElement;
+      if (t.tagName === "BUTTON" && !t.classList.contains("sl-roll")) return; // let other focused buttons work
+      e.preventDefault();
+      play(0);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   // computer plays its turn automatically
   useEffect(() => {
     if (turn === 1 && win === null && !busy) {
@@ -132,6 +146,7 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
               );
             })}
           </svg>
+          <div className={`sl-die ${busy ? "rolling" : ""}`}><Die3D value={die} spins={spins} rolling={busy} /></div>
           {[0, 1].map((who) => {
             const { x, y } = xy(pos[who]);
             return <i key={who} className={`sl-token t${who}`} style={{ left: `${(x / 10) * 100}%`, top: `${(y / 10) * 100}%` }} />;
@@ -139,9 +154,9 @@ export function SnakesLadders({ onWin }: { onWin: () => boolean }) {
         </div>
         <div className="sl-side">
           <div className="sl-legend"><span><i className="sl-token t0 static" /> You · {pos[0]}</span><span><i className="sl-token t1 static" /> Computer · {pos[1]}</span></div>
-          <Die3D value={die} spins={spins} rolling={busy} />
+          
           <p className="game-status" aria-live="polite">{msg}</p>
-          {win === null && <Button3D accent="#22C55E" base="#15934A" disabled={busy || turn === 1} onClick={() => play(0)}>{turn === 1 ? "Computer's turn…" : "Roll the die"}</Button3D>}
+          {win === null && <Button3D className="sl-roll" accent="#22C55E" base="#15934A" disabled={busy || turn === 1} onClick={() => play(0)}>{turn === 1 ? "Computer's turn…" : <>Roll the die <EnterKey /></>}</Button3D>}
         </div>
       </div>
       {win !== null && (

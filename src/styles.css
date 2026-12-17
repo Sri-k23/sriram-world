@@ -501,30 +501,24 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 @media (prefers-reduced-motion: reduce) { .hero-xp { animation: none; } }
 
 /* ---------- Game pixel headings (UI/PixelText) ---------- */
-/* Silkscreen Bold + a stepped dark outline (8 hard shadows) + a 3D bottom edge, like an arcade title. */
+/* Geist Pixel Circle (Vercel, OFL): a dot-matrix display face. Kept crisp: no outline, just a soft drop so the dots stay visible. */
+@font-face {
+  font-family: "Geist Pixel Circle";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.10.0/dist/fonts/geist-pixel/GeistPixel-Circle.woff2") format("woff2");
+  font-display: swap;
+}
 .pixel {
-  --o: 2px;               /* outline thickness */
-  --line-c: #5a1e0e;      /* outline colour */
-  --depth-c: #5a1e0e;     /* bottom edge colour */
-  font-family: "Silkscreen", ui-monospace, monospace; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.02em !important; line-height: 1.05; color: #ffc21a;
-  -webkit-font-smoothing: none; font-smooth: never;
+  --o: 2px;                       /* drop depth */
+  --depth-c: rgba(20, 21, 26, .14);
+  font-family: "Geist Pixel Circle", ui-monospace, monospace; font-weight: 400;
+  letter-spacing: -0.01em !important; line-height: 1.08; color: var(--ink);
   text-wrap: balance;
 }
-/* declared per word so a word can carry its own outline colour (PixelText `o`) */
-.pixel > span {
-  text-shadow:
-    var(--o) 0 0 var(--line-c), calc(var(--o) * -1) 0 0 var(--line-c),
-    0 var(--o) 0 var(--line-c), 0 calc(var(--o) * -1) 0 var(--line-c),
-    var(--o) var(--o) 0 var(--line-c), calc(var(--o) * -1) var(--o) 0 var(--line-c),
-    var(--o) calc(var(--o) * -1) 0 var(--line-c), calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--line-c),
-    0 calc(var(--o) * 3) 0 var(--depth-c), var(--o) calc(var(--o) * 3) 0 var(--depth-c), calc(var(--o) * -1) calc(var(--o) * 3) 0 var(--depth-c);
-}
-.opener h1.pixel { --o: 3px; font-size: clamp(28px, 5.4vw, 64px); line-height: 1.2; margin: 0 0 6px; letter-spacing: 0.04em !important; text-align: center; }
+.pixel > span { text-shadow: 0 var(--o) 0 var(--depth-c); }
+.opener h1.pixel { --o: 3px; font-size: clamp(34px, 6.4vw, 76px); line-height: 1.05; margin: 0 0 6px; text-align: center; }
 .loader-title.pixel { font-size: 26px; margin: 10px 0 8px; text-align: center; }
-.hero-band h2.pixel { font-size: clamp(30px, 7vw, 52px); margin: 6px 0 14px; color: #fff; --line-c: var(--accent-base); --depth-c: rgba(0,0,0,.28); animation: rise 420ms 60ms cubic-bezier(.2,.9,.3,1) both; }
+.hero-band h2.pixel { font-size: clamp(30px, 7vw, 52px); margin: 6px 0 14px; color: #fff; --depth-c: rgba(0,0,0,.25); animation: rise 420ms 60ms cubic-bezier(.2,.9,.3,1) both; }
 .badge h2.pixel { font-size: 32px; text-align: center; margin: 6px 0 14px; }
-@media (max-width: 480px) { .pixel { --o: 2px !important; } }
 
 /* ---------- Avatar builder ---------- */
 .builder {
@@ -545,7 +539,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .char-arrow:active { border-bottom-width: 2px; transform: translateY(4px); }
 .char-arrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .char-count { display: grid; text-align: center; }
-.char-count strong { font-family: "Silkscreen", monospace; font-size: 22px; letter-spacing: .04em; }
+.char-count strong { font-family: "Geist Pixel Circle", monospace; font-weight: 400; font-size: 24px; }
 .char-count span { color: var(--muted); font-weight: 600; font-size: 14px; }
 .char-dots { display: flex; justify-content: center; gap: 5px; margin-top: 12px; }
 .char-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: transform 160ms; }
@@ -584,7 +578,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .game-status { margin: 0; min-height: 22px; font-weight: 600; color: #3b3f47; }
 .ttt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(300px, 100%); }
 .ttt-cell {
-  aspect-ratio: 1; display: grid; place-items: center; cursor: pointer; font-family: "Silkscreen", monospace; font-weight: 700; font-size: 40px;
+  aspect-ratio: 1; display: grid; place-items: center; cursor: pointer; font-family: "Geist Pixel Circle", monospace; font-weight: 400; font-size: 48px;
   background: #fff; border: 2px solid var(--line); border-bottom-width: 6px; border-radius: 16px; color: var(--ink);
 }
 .ttt-cell:not(:disabled):hover { border-color: var(--accent); }
@@ -610,7 +604,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .sl-side { display: grid; gap: 10px; justify-items: start; }
 .sl-legend { display: flex; gap: 14px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 /* 3D die: a 64px cube, faces pushed out 32px */
-.die3d { position: relative; width: 64px; height: 64px; margin: 10px 8px 14px; perspective: 400px; }
+.die3d { position: relative; width: 64px; height: 64px; perspective: 400px; }
 .die3d-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 850ms cubic-bezier(.2,.75,.25,1.05); }
 .die3d-face {
   position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 9px; gap: 2px;
@@ -644,3 +638,11 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
   .sl-token { transition: none; }
 }
 
+
+/* the die sits in the board's bottom-right corner and jumps to the centre to roll */
+.sl-die { position: absolute; z-index: 2; left: 88%; top: 86%; transform: translate(-50%, -50%) scale(.62); pointer-events: none; transition: left 380ms cubic-bezier(.2,.9,.3,1), top 380ms cubic-bezier(.2,.9,.3,1), transform 380ms cubic-bezier(.2,.9,.3,1.4); }
+.sl-die.rolling { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.1); }
+@media (prefers-reduced-motion: reduce) { .sl-die { transition: none; } }
+/* "↵ Enter" chip on primary buttons */
+.enter-key { font: 700 11px/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .02em; margin-left: 8px; padding: 4px 6px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); color: inherit; opacity: .9; vertical-align: 2px; white-space: nowrap; }
+.btn3d.light .enter-key { border-color: var(--line); color: var(--muted); }

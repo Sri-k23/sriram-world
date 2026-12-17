@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { CHARACTERS, randomLook, useGame } from "./store";
 import { Button3D } from "./UI/Button3D";
+import { EnterKey } from "./UI/EnterKey";
 import { PixelText } from "./UI/PixelText";
 
 export function AvatarPicker() {
@@ -16,6 +17,10 @@ export function AvatarPicker() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft" || e.key === "a") go(-1);
       else if (e.key === "ArrowRight" || e.key === "d") go(1);
+      else if (e.key === "Enter") {
+        e.preventDefault(); // Enter always starts, even if an arrow button has focus
+        save();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -36,7 +41,7 @@ export function AvatarPicker() {
       <div className="char-dots" aria-hidden="true">{CHARACTERS.map((_, i) => <i key={i} className={i === char ? "on" : ""} />)}</div>
       <div className="builder-cta">
         <Button3D variant="light" onClick={() => setDraft(randomLook())}>🎲 Surprise me</Button3D>
-        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <span aria-hidden="true">▸</span></Button3D>
+        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <EnterKey /></Button3D>
       </div>
     </section>
   );

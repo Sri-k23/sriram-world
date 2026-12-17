@@ -4,6 +4,7 @@ import { useGame } from "./store";
 import { profile } from "./content";
 import { places } from "./places";
 import { Button3D } from "./UI/Button3D";
+import { EnterKey } from "./UI/EnterKey";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
 import { PixelText } from "./UI/PixelText";
@@ -101,9 +102,9 @@ export function Opener() {
     <section className="opener" aria-labelledby="opener-h">
       <div className="opener-in">
         <Art src={art.avatar("wave")} className="opener-avatar" />
-        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#9D85FF", o: "#2A1580" }, " world"]} />
+        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#7C5CFF" }, " world"]} />
         <p>{profile.headline}</p>
-        <Button3D autoFocus onClick={enter}>Enter the world <span aria-hidden="true">▸</span></Button3D>
+        <Button3D autoFocus onClick={enter}>Enter the world <EnterKey /></Button3D>
       </div>
     </section>
   );

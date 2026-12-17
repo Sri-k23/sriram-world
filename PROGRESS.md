@@ -119,3 +119,13 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - Snakes & Ladders uses `public/art/snakes/snake-1..3.png` once they exist (ASSETS.md section 10, prompts ready). Each sprite stands on its head square, is rotated toward the tail and scaled to the snake's length; 3 files cover 6 snakes, mirrored for 4–6. The pink SVG curves are the fallback.
   - Placement was verified with temporary test images, now removed.
 - New art needs a dev-server restart (or a build) for the asset manifest to see it.
+
+## Session 7e: Geist Pixel, Enter-key flow, die on the board, 17 Dec 2026 ✅ local + GitHub, not deployed
+- Headings use **Geist Pixel Circle** (Vercel, OFL), loaded from jsDelivr (`geist@1.10.0`) and preloaded in index.html. Silkscreen is removed.
+  - Mixed case, ink colour, soft 2–3px drop. The stepped outline is gone because it would fill in the dots.
+  - The other variants (Grid/Line/Square/Triangle) are the same URL with a different file name.
+- `UI/EnterKey.tsx` puts a "↵ Enter" chip on primary buttons (hidden on touch): Enter the world, Start exploring, Take the tour, Next, Enter (shop), Roll the die, Continue, Let's talk.
+- Keyboard-only flow, verified:
+  - Enter on the hero, ←/→ and Enter in the builder, Enter through the tour.
+  - Enter or Space rolls in Snakes & Ladders. The Aha card's Continue button is autofocused.
+- The 3D die now lives on the board (`.sl-die`): it rests in the bottom-right corner and jumps to the centre to roll.

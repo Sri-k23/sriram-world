@@ -9,6 +9,7 @@ import { placeById, type PlaceId } from "./places";
 import { LevelBanner } from "./UI/LevelBanner";
 import { BottomSheet } from "./UI/BottomSheet";
 import { Button3D } from "./UI/Button3D";
+import { EnterKey } from "./UI/EnterKey";
 import { About, CaseStudy, Contact, Experience, HomeIntro, ProjectCards, Testimonials, projectBySlug, teasers } from "./Sections";
 
 export function PlaceSheet() {
@@ -28,7 +29,7 @@ export function PlaceSheet() {
             title={p.name}
             accent={p.accent}
             base={p.base}
-            action={<><span className="k-touch tap-hint">Tap <b>A</b> to enter</span><Button3D accent={p.accent} base={p.base} onClick={interact}>Enter <kbd className="k-desk">↵</kbd></Button3D></>}
+            action={<><span className="k-touch tap-hint">Tap <b>A</b> to enter</span><Button3D accent={p.accent} base={p.base} onClick={interact}>Enter <EnterKey /></Button3D></>}
           >
             <p>{teasers[p.id]}</p>
           </BottomSheet>

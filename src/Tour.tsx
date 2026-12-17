@@ -5,6 +5,7 @@ import { travelTo, useGame } from "./store";
 import { placeById, places, type PlaceId } from "./places";
 import { teasers } from "./Sections";
 import { Button3D } from "./UI/Button3D";
+import { EnterKey } from "./UI/EnterKey";
 
 const coarse = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
@@ -59,7 +60,7 @@ export function Tour() {
         <p>I'll walk you past every shop in the city and show you where my work lives.</p>
         <div className="tour-cta">
           <Button3D variant="light" onClick={() => setTour(null)}>Skip, I'll explore</Button3D>
-          <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(1)}>Take the tour</Button3D>
+          <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(1)}>Take the tour <EnterKey /></Button3D>
         </div>
       </section>
     );
@@ -80,7 +81,7 @@ export function Tour() {
         <p>{s!.body}</p>
         <div className="tour-cta">
           {step > 1 && <Button3D variant="light" onClick={() => setTour(step - 1)}>Back</Button3D>}
-          <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(last ? null : step + 1)}>{last ? "Start exploring" : "Next"}</Button3D>
+          <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(last ? null : step + 1)}>{last ? "Start exploring" : "Next"} <EnterKey /></Button3D>
         </div>
       </section>
     </>

@@ -5,6 +5,7 @@ import { places, type Place } from "./places";
 import { profile } from "./content";
 import { COLS, ROWS, HOUSES, SPARKS, isRoad, landTiles, placeFootprint } from "./World/grid";
 import { Button3D } from "./UI/Button3D";
+import { EnterKey } from "./UI/EnterKey";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
 import { PixelText } from "./UI/PixelText";
@@ -109,7 +110,7 @@ export function Aha() {
       <Art src={art.personality(i)} className="aha-art" fallback={<Art src={art.icon("spark")} className="aha-art" />} />
       <span className="caps">Aha! Spark {useGame.getState().found.length} of {SPARKS.length} · +{XP_SPARK} XP</span>
       <p>{profile.personality[i % profile.personality.length]}</p>
-      <Button3D accent="#22C55E" base="#15934A" onClick={close}>Continue</Button3D>
+      <Button3D accent="#22C55E" base="#15934A" autoFocus onClick={close}>Continue <EnterKey /></Button3D>
     </section>
   );
 }
@@ -129,7 +130,7 @@ export function Badge() {
         <PixelText as="h2" id="badge-h" parts={["World Explorer"]} />
         <p>You've stamped every place in the city. Thanks for walking all of it.</p>
         <div className="row">
-          <Button3D autoFocus onClick={() => { useGame.setState({ badgeOpen: false }); useGame.getState().jump("contact"); }}>Let's talk</Button3D>
+          <Button3D autoFocus onClick={() => { useGame.setState({ badgeOpen: false }); useGame.getState().jump("contact"); }}>Let's talk <EnterKey /></Button3D>
           <Button3D variant="light" onClick={() => useGame.setState({ badgeOpen: false })}>Keep exploring</Button3D>
         </div>
       </div>
