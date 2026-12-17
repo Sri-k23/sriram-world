@@ -505,7 +505,7 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .pc-email:active .copy-btn { transform: translateY(2px); border-bottom-width: 2px; }
 .copy-btn.on { background: #dcfce7; border-color: #22c55e; color: #15934a; }
 /* Social links: pressable 3D pills */
-.socials { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.socials { list-style: none; padding: 0; margin: 24px 0 4px; display: flex; flex-wrap: wrap; gap: 10px; }
 .social { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
   background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: var(--radius-pill); padding: 7px 14px;
   transition: transform 120ms, border-color 160ms, color 160ms, border-bottom-width 120ms; }
