@@ -20,3 +20,14 @@
 **Known issues / waiting on Sriram:** `public/resume.pdf` and case-study images not added yet; several `TODO:` lines remain in content.ts (rendered as placeholders).
 
 **Next — Session 2 (World + controls):** Vite scaffold, move `content.ts` to `src/`, tokens as CSS variables, Button3D, DPad, island, places, props, avatar, keyboard + D-pad + tap-to-travel. End state: walkable on desktop and phone. Don't build panels/content UI yet (session 3).
+
+## Session 2 — World + controls (17 Dec 2026) ✅
+**Done:** Vite + React + TS scaffold; `content.ts` moved to `src/`; tokens as CSS variables (`src/styles.css`); Button3D, DPad (press-and-hold, haptics, A button tinted by the current place), dismissible desktop key hint; light loading card; 7×11 island (instanced toon tiles + soil + water disc); 6 places on 3D discs with primitive landmarks on the tile behind each disc (blocked); props: palm ×2, food cart, bobbing boat, balloon at Home Base; chunky avatar with hop + squash/stretch tweening; arrows/WASD, tap/click any tile or place to walk there (BFS); Enter/Space → `interact()`, Esc → `close()`; aria-live announcement on arriving at a place. Fixed ortho camera fits the island and leaves room for the D-pad on touch. Verified in the browser pane on desktop and 375×812 mobile; no console errors; `npm run build` passes.
+
+**Files:** package.json, tsconfig.json, vite.config.ts, index.html, .claude/launch.json, src/{main.tsx, App.tsx, styles.css, store.ts, places.ts, useKeyboard.ts, content.ts}, src/World/{World, Island, Avatar, Props}.tsx, src/World/{grid, toon}.ts, src/Places/{Place, Landmarks}.tsx, src/UI/{Button3D, DPad, KeyHint}.tsx.
+
+**How it fits together:** `places.ts` = config (tile = disc, landmark at row − 1). `World/grid.ts` = map strings, blocked tiles, BFS. `store.ts` = Zustand (`tile`, `activePlace`, `openPanel`, `mode`) plus a mutable `motion` object read every frame (`press`/`release`/`travelTo`). `openPanel` is set on Enter/A but nothing renders it yet.
+
+**Known issues:** the 3D chunk is ~930 KB raw / 245 KB gzip (three + R3F + drei; lazy-loaded, so the shell is fast). The temporary `.status` pill in App.tsx is a placeholder for LevelBanner + BottomSheet. Press-and-hold was tested by code path, not on a real phone. TS is v7 and Vite v8 (latest at install).
+
+**Next — Session 3:** BottomSheet + LevelBanner (replace `.status` pill), place panels driven by `openPanel`, projects cards + shared case-study layout, recruiter fast-path page + "Skip to portfolio" chip, hash deep links, meta/OG tags, README, Vercel deploy.
