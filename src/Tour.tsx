@@ -73,13 +73,11 @@ export function Tour() {
         <i style={{ width: `${(step / STEPS.length) * 100}%` }} />
       </div>
       <section className="tour" role="dialog" aria-labelledby="tour-h" key={step} style={{ borderColor: accent }}>
-        <div className="tour-top">
-          <span className="caps" style={{ color: accent }}>{s!.place && !here ? "Walking there…" : (s!.caps ?? "Tour")}</span>
-          <button type="button" className="tour-skip" onClick={() => setTour(null)}>Skip tour</button>
-        </div>
+        <span className="caps" style={{ color: accent }}>{s!.place && !here ? "Walking there…" : (s!.caps ?? "Tour")}</span>
         <h2 id="tour-h">{s!.title}</h2>
         <p>{s!.body}</p>
         <div className="tour-cta">
+          <button type="button" className="tour-skip" onClick={() => setTour(null)}>Skip tour</button>
           {step > 1 && <Button3D variant="light" onClick={() => setTour(step - 1)}>Back</Button3D>}
           <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(last ? null : step + 1)}>{last ? "Start exploring" : "Next"} <EnterKey /></Button3D>
         </div>
