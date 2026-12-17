@@ -661,3 +661,4 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .typed .type-cursor:not(.done)::after { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typed .type-cursor::after { animation: none; opacity: 0; } }
+.enter-key.symbol { padding: 3px 6px; font-size: 13px; }

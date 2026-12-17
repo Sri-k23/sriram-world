@@ -50,7 +50,7 @@ export function AvatarPicker() {
       </div>
       <div className="builder-cta">
         <Button3D variant="light" onClick={() => setDraft(randomLook())}>🎲 Surprise me</Button3D>
-        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <EnterKey /></Button3D>
+        <Button3D accent="#7C5CFF" base="#5638D6" onClick={save}>{editing ? "Save" : "Start exploring"} <EnterKey symbol /></Button3D>
       </div>
     </section>
   );
