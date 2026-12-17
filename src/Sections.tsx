@@ -1,7 +1,10 @@
 // Content sections, shared by the world panels and the fast-path page. All copy comes from content.ts.
-import type { CSSProperties, MouseEvent } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { contact, experience, profile, projects, testimonials, type Project } from "./content";
-import { placeById, type PlaceId } from "./places";
+import { placeById, places, type PlaceId } from "./places";
+import { useGame } from "./store";
+import { Art, art } from "./UI/Art";
+import { Stamp } from "./UI/Stamp";
 import { hasAsset } from "./assets";
 import { SafeImg } from "./UI/SafeImg";
 import { Button3D } from "./UI/Button3D";
@@ -44,6 +47,7 @@ export function HomeIntro({ onMap }: { onMap: () => void }) {
     <div className="stack" style={accentVars("home")}>
       <p className="lead">Hi, I'm {profile.name}, a {profile.title.toLowerCase()} in {profile.location}.</p>
       <p>{profile.headline}</p>
+      <Passport />
       <h3>How to play</h3>
       <p>
         Walk with the arrow keys, WASD or the on-screen pad. Tap or click a place to walk there. Press Enter (or A) to open it and Esc to close. Every place you open earns a stamp, and there are sparks hidden around the city.
@@ -53,13 +57,52 @@ export function HomeIntro({ onMap }: { onMap: () => void }) {
   );
 }
 
+/** Your stamps so far: six slots, filled as you open places. */
+function Passport() {
+  const visited = useGame((s) => s.visited);
+  return (
+    <div className="passport-strip">
+      <span className="caps">Your passport · {visited.length} of {places.length} stamps</span>
+      <div className="stamp-row">
+        {places.map((p) => <span key={p.id} className="slot" title={p.section}>{visited.includes(p.id) && <Stamp id={p.id} />}</span>)}
+      </div>
+    </div>
+  );
+}
+
+/** "Hello" cycling through the languages Sriram speaks. */
+function Greeting() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((x) => (x + 1) % profile.greetings.length), 1400);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <p className="greeting" aria-label={profile.greetings.join(", ")}>
+      <span className="hello" key={i} aria-hidden="true">{profile.greetings[i]}</span>
+      <span className="muted" aria-hidden="true">in {profile.greetings.length} languages</span>
+    </p>
+  );
+}
+
 export function About() {
   return (
     <div className="stack" style={accentVars("about")}>
+      <div className="about-top">
+        <Art src={art.avatar(0)} className="about-avatar" />
+        <Greeting />
+      </div>
       <p className="lead">{profile.headline}</p>
       <p>{profile.bio}</p>
       <p><T text={profile.outsideWork} /></p>
-      <ul className="ticks">{profile.personality.map((x) => <li key={x}><T text={x} /></li>)}</ul>
+      <ul className="tiles">
+        {profile.personality.map((x, i) => (
+          <li key={x} className="tile">
+            <Art src={art.personality(i)} className="tile-art" fallback={<i className="tile-dot" aria-hidden="true">{i + 1}</i>} />
+            <span><T text={x} /></span>
+          </li>
+        ))}
+      </ul>
       <h3>What I do</h3>
       <ul className="chips">{profile.capabilities.map((x) => <li key={x}>{x}</li>)}</ul>
       <h3>Tools</h3>
@@ -79,10 +122,11 @@ export function ProjectCards({ onOpen }: { onOpen?: (slug: string) => void }) {
             href={`#projects/${p.slug}`}
             onClick={onOpen && ((e: MouseEvent) => { e.preventDefault(); onOpen(p.slug); })}
           >
+            {p.caseStudy.images[0] && hasAsset(p.caseStudy.images[0].src) && <img className="pcard-cover" src={p.caseStudy.images[0].src} alt="" loading="lazy" />}
             <span className="caps">{p.client} · {p.industry}</span>
             <h3>{p.title}</h3>
             <p><T text={p.tagline} /></p>
-            <span className="more">Read case study →</span>
+            <span className="more">Read case study <i aria-hidden="true">→</i></span>
           </a>
         ) : (
           <div key={p.slug} className="card pcard locked" aria-label={`${p.title}: coming soon`}>
@@ -147,12 +191,15 @@ export function CaseStudy({ project: p, onBack, backHref }: { project: Project; 
 
 export function Experience() {
   return (
-    <ol className="timeline" style={accentVars("experience")}>
-      {experience.map((r) => (
-        <li key={r.company + r.year} className="card">
-          <span className="caps">{r.year}</span>
-          <h3>{r.title}, {r.company}</h3>
-          <ul>{r.bullets.map((b) => <li key={b}><T text={b} /></li>)}</ul>
+    <ol className="rail" style={accentVars("experience")}>
+      {experience.map((r, i) => (
+        <li key={r.company + r.year} className="station">
+          <span className="stop" aria-hidden="true">{i === 0 ? "▶" : ""}</span>
+          <div className="card ticket">
+            <span className="caps">Station {i + 1} · {r.year}</span>
+            <h3>{r.title}, {r.company}</h3>
+            <ul>{r.bullets.map((b) => <li key={b}><T text={b} /></li>)}</ul>
+          </div>
         </li>
       ))}
     </ol>
@@ -161,10 +208,10 @@ export function Experience() {
 
 export function Testimonials() {
   return (
-    <div className="cards" style={accentVars("testimonials")}>
+    <div className="bubbles" style={accentVars("testimonials")}>
       {testimonials.map((t) => (
-        <figure key={t.name} className="card quote">
-          <blockquote>“{t.quote}”</blockquote>
+        <figure key={t.name} className="bubble quote">
+          <blockquote>{t.quote}</blockquote>
           <figcaption><strong>{t.name}</strong>{t.role ? `, ${t.role}` : ""} · {t.company}</figcaption>
         </figure>
       ))}
@@ -176,14 +223,34 @@ export function Contact() {
   const links: [string, string][] = [
     ["LinkedIn", contact.linkedin], ["X / Twitter", contact.twitter], ["Dribbble", contact.dribbble], ["Medium", contact.medium],
   ];
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(contact.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    }, () => {});
+  };
   return (
     <div className="stack" style={accentVars("contact")}>
-      <p className="lead">{contact.cta}</p>
-      <div className="row">
-        <a className="btn3d" href={`mailto:${contact.email}`}>Email me</a>
-        <ResumeButton />
+      <div className="postcard">
+        <div className="pc-msg">
+          <span className="caps">Postcard</span>
+          <p className="lead">{contact.cta}</p>
+          <div className="row">
+            <a className="btn3d" href={`mailto:${contact.email}`}>Email me</a>
+            <ResumeButton />
+          </div>
+        </div>
+        <div className="pc-addr">
+          <Stamp id="contact" className="pc-stamp" />
+          <span className="postmark" aria-hidden="true" />
+          <span className="pc-line"><small>To</small> {profile.name}</span>
+          <button type="button" className="pc-line pc-email" onClick={copy}>
+            <small>At</small> {contact.email} <b className={copied ? "copied on" : "copied"}>{copied ? "Copied!" : "Copy"}</b>
+          </button>
+          <span className="pc-line"><small>From</small> you, hopefully</span>
+        </div>
       </div>
-      <p className="muted">{contact.email}</p>
       <ul className="chips links">
         {links.map(([label, href]) => <li key={label}><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></li>)}
       </ul>

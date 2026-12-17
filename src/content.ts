@@ -60,6 +60,8 @@ export const profile = {
     "Dancing and 2000s/2010s Bollywood music",
     "Speaks English, Hindi, Telugu, Arabic and German",
   ],
+  // "Hello" in each language above, cycled in the About panel.
+  greetings: ["Hello", "नमस्ते", "నమస్తే", "مرحبا", "Hallo"],
   capabilities: [
     "UI/UX Design",
     "Interaction Design",

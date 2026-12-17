@@ -35,11 +35,14 @@ function save({ visited, found, badge }: Saved) {
 
 type GameState = Saved & {
   phase: "loading" | "intro" | "play";
-  ready: () => void;          // the 3D world has rendered
+  worldReady: boolean;        // the 3D world has rendered (the loader then finishes its count)
+  ready: () => void;
+  start: () => void;          // loader finished: show the opener, or jump straight to a deep link
+  justStamped: PlaceId | null; // place whose stamp was earned by the panel now open (stamp slam)
   enter: () => void;          // leave the opener and start walking
   mapOpen: boolean;
   setMap: (open: boolean) => void;
-  toast: { title: string; xp: number } | null;
+  toast: { title: string; xp: number; id?: PlaceId } | null;
   aha: number | null;         // index of the spark just found
   badgeOpen: boolean;
   tile: Tile;                 // tile the avatar last arrived on
@@ -59,7 +62,7 @@ const HOME = placeById.home.tile;
 export const useGame = create<GameState>((set, get) => {
   const visit = (id: PlaceId) => {
     if (get().visited.includes(id)) return;
-    set({ visited: [...get().visited, id], toast: { title: `Stamp collected: ${placeById[id].name}`, xp: XP_STAMP } });
+    set({ visited: [...get().visited, id], justStamped: id, toast: { title: `Stamp collected: ${placeById[id].name}`, xp: XP_STAMP, id } });
     save(get());
   };
   const maybeBadge = () => {
@@ -70,7 +73,10 @@ export const useGame = create<GameState>((set, get) => {
   return {
     ...load(),
     phase: "loading",
-    ready: () => {
+    worldReady: false,
+    justStamped: null,
+    ready: () => set({ worldReady: true }),
+    start: () => {
       if (get().phase !== "loading") return;
       const d = parseHash();
       if (d) get().jump(d.place, d.slug);
@@ -98,7 +104,7 @@ export const useGame = create<GameState>((set, get) => {
     interact: () => {
       const p = get().activePlace;
       if (!p || get().openPanel) return;
-      set({ openPanel: p, caseSlug: null });
+      set({ openPanel: p, caseSlug: null, justStamped: null });
       visit(p);
     },
     close: () => {
@@ -119,7 +125,7 @@ export const useGame = create<GameState>((set, get) => {
       motion.t = 1;
       motion.queue = [];
       motion.held = motion.pending = null;
-      set({ phase: "play", mapOpen: false, aha: null, tile, activePlace: place, openPanel: place, caseSlug: slug });
+      set({ phase: "play", mapOpen: false, aha: null, tile, activePlace: place, openPanel: place, caseSlug: slug, justStamped: null });
       visit(place);
     },
   };

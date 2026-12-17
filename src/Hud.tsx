@@ -5,6 +5,8 @@ import { places, type Place } from "./places";
 import { profile } from "./content";
 import { COLS, ROWS, HOUSES, SPARKS, isRoad, landTiles, placeFootprint } from "./World/grid";
 import { Button3D } from "./UI/Button3D";
+import { Art, art } from "./UI/Art";
+import { Stamp } from "./UI/Stamp";
 
 const Bolt = () => (
   <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M8.5 0 0 10h5.2L4 18l10-11H8.2z" fill="currentColor" /></svg>
@@ -78,15 +80,16 @@ export function MapOverlay() {
 /** Green "Correct! +XP"-style toast after stamping a place. */
 export function Toast() {
   const toast = useGame((s) => s.toast);
+  const panel = useGame((s) => s.openPanel);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => useGame.setState({ toast: null }), 2800);
     return () => clearTimeout(id);
   }, [toast]);
-  if (!toast) return null;
+  if (!toast || panel) return null; // inside a panel the stamp slams onto the header instead
   return (
     <div className="toast" role="status">
-      <span className="tick" aria-hidden="true">✓</span> {toast.title} <b>+{toast.xp} XP</b>
+      {toast.id ? <Stamp id={toast.id} className="toast-stamp" /> : <span className="tick" aria-hidden="true">✓</span>} {toast.title} <b>+{toast.xp} XP</b>
     </div>
   );
 }
@@ -98,6 +101,7 @@ export function Aha() {
   if (i === null) return null;
   return (
     <section className="aha" role="status" aria-label="Spark found">
+      <Art src={art.personality(i)} className="aha-art" fallback={<Art src={art.icon("spark")} className="aha-art" />} />
       <span className="caps">Aha! Spark {useGame.getState().found.length} of {SPARKS.length} · +{XP_SPARK} XP</span>
       <p>{profile.personality[i % profile.personality.length]}</p>
       <Button3D accent="#22C55E" base="#15934A" onClick={close}>Continue</Button3D>
@@ -115,7 +119,7 @@ export function Badge() {
     <div className="scrim badge-scrim">
       <div className="confetti" aria-hidden="true">{bits.map((b, i) => <i key={i} style={{ left: b.left, animationDelay: b.delay, background: b.bg, rotate: b.rot }} />)}</div>
       <div className="panel badge" role="dialog" aria-modal="true" aria-labelledby="badge-h">
-        <div className="medal" aria-hidden="true">★</div>
+        <Art src={art.icon("medal")} className="medal-art" fallback={<div className="medal" aria-hidden="true">★</div>} />
         <span className="caps">Badge unlocked</span>
         <h2 id="badge-h">World Explorer</h2>
         <p>You've stamped every place in the city. Thanks for walking all of it.</p>

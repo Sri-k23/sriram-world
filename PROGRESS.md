@@ -72,3 +72,13 @@
 **Files:** src/{App, Intro, Hud, store, places, useKeyboard, PlaceUI, Sections, styles.css}, src/World/{World, Island, Props, Avatar, grid}, src/Places/Place.tsx, src/UI/KeyHint.tsx, index.html; deleted src/Portfolio.tsx.
 
 **Known issues:** BRIEF section 7 (recruiter fast path) is superseded by Sriram's feedback; deep links + the map are the quick route now. Fast-path SEO content is gone (meta tags remain). 3D chunk still ~247 KB gzip. Not yet tested on a real phone. Deployed with `npx vercel --prod`.
+
+## Session 6 — Art slots, passport loader, exciting panels (17 Dec 2026) ✅ local, not deployed
+**Done:**
+- `ASSETS.md`: ChatGPT prompts + exact file paths for all art (avatar 6-angle turnaround + wave, 6 place illustrations, 6 passport stamps, 5 Aha icons, 3 icons, og.png). The asset manifest (`vite.config.ts`) now also scans `public/art/` and `public/og.png`; `UI/Art.tsx` renders a PNG only if it exists, else a fallback, so art can land a few files at a time.
+- Loader (`Intro.tsx`): passport card on a blueprint grid, avatar turntable (cycles `art/avatar/0–5.png`; CSS spinning globe until then), rotating witty status lines, 6 stamps slam into slots as it counts, gradient bar, "Ready. Let's go!" then fades into the opener. Minimum 2.4s (0.6s with reduced motion). `store.ready()` now only flags `worldReady`; `start()` does the opener/deep-link hand-off.
+- Panels (`PlaceUI.tsx` `PlacePanel`): coloured hero band per place (grid pattern, big title, teaser, place illustration slot), stamp slams onto the header on first visit with a "+20 XP" float; body content rises in with a stagger. The toast is hidden while a panel is open.
+- Per-place flair (`Sections.tsx`): Home: passport strip with your 6 stamp slots. About: "Hello" cycling through 5 languages (`profile.greetings` added to content.ts), personality as tiles with icon slots. Projects: lift/tilt cards, cover image when present, locked card wiggles. Experience: railway track with station stops and ticket cards. Testimonials: speech bubbles. Contact: postcard with stamp, postmark and tap-to-copy email.
+- `UI/Stamp.tsx`: stamp PNG or a CSS rubber-stamp fallback.
+
+**Next:** Sriram makes the art from ASSETS.md and drops it into `public/`; then `npx vercel --prod`.
