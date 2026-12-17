@@ -504,3 +504,14 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 }
 @keyframes xp-float { 0% { transform: translateY(10px) scale(.6); opacity: 0; } 20% { transform: none; opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-xp { animation: none; } }
+
+/* ---------- Pixel serif headings (UI/PixelText) ---------- */
+.pixel { letter-spacing: 0; }
+.pixel, .pixel canvas { letter-spacing: 0 !important; }
+.pixel canvas { display: block; max-width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.opener h1.pixel { font-size: clamp(54px, 10.5vw, 132px); line-height: 1; margin: 8px 0 14px; }
+.loader-title.pixel { font-size: 40px; margin: 8px 0 2px; text-align: center; }
+.loader-title canvas { margin: 0 auto; }
+.hero-band h2.pixel { font-size: clamp(44px, 9vw, 72px); color: #fff; margin: 4px 0 6px; }
+.badge h2.pixel { font-size: 44px; text-align: center; }
+.badge h2.pixel canvas { margin: 0 auto; }

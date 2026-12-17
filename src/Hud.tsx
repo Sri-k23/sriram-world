@@ -7,6 +7,7 @@ import { COLS, ROWS, HOUSES, SPARKS, isRoad, landTiles, placeFootprint } from ".
 import { Button3D } from "./UI/Button3D";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
+import { PixelText } from "./UI/PixelText";
 
 const Bolt = () => (
   <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M8.5 0 0 10h5.2L4 18l10-11H8.2z" fill="currentColor" /></svg>
@@ -121,7 +122,7 @@ export function Badge() {
       <div className="panel badge" role="dialog" aria-modal="true" aria-labelledby="badge-h">
         <Art src={art.icon("medal")} className="medal-art" fallback={<div className="medal" aria-hidden="true">★</div>} />
         <span className="caps">Badge unlocked</span>
-        <h2 id="badge-h">World Explorer</h2>
+        <PixelText as="h2" id="badge-h" parts={["World Explorer"]} />
         <p>You've stamped every place in the city. Thanks for walking all of it.</p>
         <div className="row">
           <Button3D autoFocus onClick={() => { useGame.setState({ badgeOpen: false }); useGame.getState().jump("contact"); }}>Let's talk</Button3D>

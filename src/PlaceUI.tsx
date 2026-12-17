@@ -2,6 +2,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
+import { PixelText } from "./UI/PixelText";
 import { useGame, XP_STAMP } from "./store";
 import { placeById, type PlaceId } from "./places";
 import { LevelBanner } from "./UI/LevelBanner";
@@ -75,7 +76,7 @@ export function PlacePanel() {
             <header className="hero-band">
               <div className="hero-text">
                 <span className="caps">{p.level} · {p.name}</span>
-                <h2>{p.section}</h2>
+                <PixelText as="h2" parts={[p.section]} />
                 <p>{teasers[id]}</p>
               </div>
               <Art src={art.place(id)} className="hero-art" />

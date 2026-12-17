@@ -82,3 +82,6 @@
 - `UI/Stamp.tsx`: stamp PNG or a CSS rubber-stamp fallback.
 
 **Next:** Sriram makes the art from ASSETS.md and drops it into `public/`; then `npx vercel --prod`.
+
+## Session 6b — Pixel serif headings (17 Dec 2026) ✅ local, not deployed
+Key headings (opener, loader title, panel hero titles, World Explorer badge) use `UI/PixelText.tsx`: text drawn in Times/serif at 24px on a canvas, alpha snapped to hard pixels, scaled up with `image-rendering: pixelated`, wrapped to the element's width; real text stays in the DOM (sr-only) for screen readers/SEO. No Google pixel font is a serif, hence this approach. Tune chunkiness with `LOW` in PixelText.tsx (smaller = chunkier; below ~20 hairlines vanish). Canvas `letterSpacing` forced to 0 (it inherits CSS letter-spacing). Deploy after Sriram adds the art.

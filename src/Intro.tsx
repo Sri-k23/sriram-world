@@ -6,6 +6,7 @@ import { places } from "./places";
 import { Button3D } from "./UI/Button3D";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
+import { PixelText } from "./UI/PixelText";
 import { hasAsset } from "./assets";
 import { reducedMotion } from "./World/toon";
 
@@ -81,7 +82,7 @@ export function Loader() {
           <span className="pct">{String(pct).padStart(2, "0")}%</span>
         </div>
         <Turntable />
-        <h1>{done ? "Ready. Let's go!" : "Sriram's World"}</h1>
+        <PixelText parts={[done ? "Ready. Let's go!" : "Sriram's World"]} className="loader-title" />
         <p className="loading-line" key={done ? "done" : line}>{done ? "Opening the gates" : LINES[line]}</p>
         <div className="stamp-row">
           {places.map((p, i) => (
@@ -101,7 +102,7 @@ export function Opener() {
       <div className="opener-in">
         <Art src={art.avatar("wave")} className="opener-avatar" />
         <span className="caps">{profile.name} · {profile.title}</span>
-        <h1 id="opener-h">Welcome to a <em>design engineer's</em> world.</h1>
+        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#7C5CFF" }, " world."]} />
         <p>{profile.headline}</p>
         <div className="opener-cta">
           <Button3D autoFocus onClick={enter}>Enter the world <span aria-hidden="true">▸</span></Button3D>
