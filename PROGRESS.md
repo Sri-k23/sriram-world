@@ -49,11 +49,11 @@
 
 **Next — Session 4 (fix-up):** Sriram tests on his phone and sends a batch of issues; max ~5 targeted fixes.
 
-## Session 4 — Polish fix-up (17 Dec 2026) ⚠️ not deployed yet
+## Session 4 — Polish fix-up (17 Dec 2026) ✅ live
 **Done:** Ran the `improve-animations` and `better-ui` audits, scoped to UI motion and surfaces. Applied 5 fixes: (1) touch camera now reserves 290px at the bottom (was 200), so the compact sheet no longer covers the Home Base disc on 375×812; (2) `.pcard` press now uses `margin-top` compensation instead of `translateY`, so siblings no longer jump by 3px, and the border transition is gone (it snaps like a press); (3) the locked Binocs card no longer presses; (4) `prefers-reduced-motion` now also stops the `.skip` chip from moving; (5) the panel ✕ is now an SVG with `currentColor` and a 2.5px round stroke, centred in the button. Build passes. Checked at 375×812 and on desktop in the browser pane with no console errors.
 
 **Files:** src/styles.css, src/PlaceUI.tsx, src/World/World.tsx.
 
-**Known issues:** the prod redeploy (`npx vercel --prod --yes`) was blocked by the session's auto-mode permission check, so Sriram needs to run it. The audits found that the sheet and panel have no exit animation; this was left as is because they unmount instantly, and adding one needs a small unmount-delay hook. D-pad ▲◀▶▼ glyphs are fine. OG PNG is still pending. No real-phone test yet.
+**Known issues:** The audits found that the sheet and panel have no exit animation; this was left as is because they unmount instantly, and adding one needs a small unmount-delay hook. D-pad ▲◀▶▼ glyphs are fine. OG PNG is still pending. No real-phone test yet.
 
-**Next:** Sriram redeploys, tests on his phone, and sends the next batch of issues.
+**Next:** Sriram tests on his phone, and sends the next batch of issues.
