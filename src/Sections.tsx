@@ -124,7 +124,7 @@ export function About() {
       </div>
       <p className="lead">{profile.headline}</p>
       <p>{profile.bio}</p>
-      <p><T text={profile.outsideWork} /></p>
+      <h3><T text={profile.outsideWork} /></h3>
       <ul className="photo-fan">
         {profile.travel.map((x) => <li key={x.src}><img src={x.src} alt={x.alt} loading="lazy" /></li>)}
       </ul>
