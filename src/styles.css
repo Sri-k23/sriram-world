@@ -648,3 +648,12 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 /* "↵ Enter" chip on primary buttons */
 .enter-key { font: 700 11px/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .02em; margin-left: 8px; padding: 4px 6px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); color: inherit; opacity: .9; vertical-align: 2px; white-space: nowrap; }
 .btn3d.light .enter-key { border-color: var(--line); color: var(--muted); }
+
+/* hero typing effect */
+.typed .type-rest { visibility: hidden; }
+/* zero-width inline anchor (no line-break opportunity, so lines never reflow); the block is drawn over the next letter slot */
+.typed .type-cursor { position: relative; }
+.typed .type-cursor::after { content: ""; position: absolute; left: 0.04em; bottom: -0.06em; width: 0.5em; height: 0.82em; background: currentColor; animation: blink 1s steps(1) infinite; }
+.typed .type-cursor:not(.done)::after { animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .typed .type-cursor::after { animation: none; opacity: 0; } }

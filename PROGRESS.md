@@ -129,3 +129,9 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
   - Enter on the hero, ←/→ and Enter in the builder, Enter through the tour.
   - Enter or Space rolls in Snakes & Ladders. The Aha card's Continue button is autofocused.
 - The 3D die now lives on the board (`.sl-die`): it rests in the bottom-right corner and jumps to the centre to roll.
+
+## Session 7f: Hero headline, 17 Dec 2026
+- The hero headline is Title Case ("Welcome To A Design Engineer's World"), larger (`clamp(44px, 8.4vw, 100px)`), with bolder dots (a 0.012em same-colour text-stroke, since Geist Pixel has one weight).
+- `TypedHeadline` in Intro.tsx types it letter by letter with a blinking block cursor.
+  - The untyped rest is `visibility: hidden` and the cursor is a zero-width anchor, so lines never reflow.
+  - It has an aria-label with the full text. Reduced motion shows it instantly.

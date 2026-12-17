@@ -96,13 +96,46 @@ export function Loader() {
   );
 }
 
+const HEADLINE: { t: string; c?: string }[] = [{ t: "Welcome To A " }, { t: "Design Engineer's", c: "#7C5CFF" }, { t: " World" }];
+const HEADLINE_TEXT = HEADLINE.map((p) => p.t).join("");
+
+/**
+ * Types the headline out letter by letter with a blinking block cursor. The untyped rest is
+ * laid out but invisible, so the lines never reflow while typing. Screen readers get the full text.
+ */
+function TypedHeadline() {
+  const [n, setN] = useState(reducedMotion ? HEADLINE_TEXT.length : 0);
+  useEffect(() => {
+    if (n >= HEADLINE_TEXT.length) return;
+    const id = setTimeout(() => setN((k) => k + 1), n === 0 ? 550 : HEADLINE_TEXT[n - 1] === " " ? 90 : 55);
+    return () => clearTimeout(id);
+  }, [n]);
+  let left = n;
+  return (
+    <h1 id="opener-h" className="pixel typed" aria-label={HEADLINE_TEXT}>
+      {HEADLINE.map((p, i) => {
+        const shown = Math.max(0, Math.min(p.t.length, left));
+        const cursorHere = left >= 0 && left <= p.t.length && (left < p.t.length || i === HEADLINE.length - 1);
+        left -= p.t.length;
+        return (
+          <span key={i} style={p.c ? { color: p.c } : undefined} aria-hidden="true">
+            {p.t.slice(0, shown)}
+            {cursorHere && <i className={`type-cursor ${n >= HEADLINE_TEXT.length ? "done" : ""}`} />}
+            <span className="type-rest">{p.t.slice(shown)}</span>
+          </span>
+        );
+      })}
+    </h1>
+  );
+}
+
 export function Opener() {
   const enter = useGame((s) => s.enter);
   return (
     <section className="opener" aria-labelledby="opener-h">
       <div className="opener-in">
         <Art src={art.avatar("wave")} className="opener-avatar" />
-        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#7C5CFF" }, " world"]} />
+        <TypedHeadline />
         <p>{profile.headline}</p>
         <Button3D autoFocus onClick={enter}>Enter the world <EnterKey /></Button3D>
       </div>
