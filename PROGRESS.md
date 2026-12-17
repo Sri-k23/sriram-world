@@ -83,5 +83,7 @@
 
 **Next:** Sriram makes the art from ASSETS.md and drops it into `public/`; then `npx vercel --prod`.
 
-## Session 6b — Pixel serif headings (17 Dec 2026) ✅ local, not deployed
-Key headings (opener, loader title, panel hero titles, World Explorer badge) use `UI/PixelText.tsx`: text drawn in Times/serif at 24px on a canvas, alpha snapped to hard pixels, scaled up with `image-rendering: pixelated`, wrapped to the element's width; real text stays in the DOM (sr-only) for screen readers/SEO. No Google pixel font is a serif, hence this approach. Tune chunkiness with `LOW` in PixelText.tsx (smaller = chunkier; below ~20 hairlines vanish). Canvas `letterSpacing` forced to 0 (it inherits CSS letter-spacing). Deploy after Sriram adds the art.
+## Session 6b — Game pixel headings + GitHub (17 Dec 2026) ✅ local + GitHub, not deployed
+Key headings (opener, loader title, panel hero titles, World Explorer badge) use `UI/PixelText.tsx`: real text in **Silkscreen 700** (Google Fonts) styled like an arcade title: yellow fill, 8 hard text-shadows for a stepped dark outline, plus a 3D bottom edge (`.pixel` in styles.css; `--o` thickness, `--line-c` outline, `--depth-c` edge). Parts can carry their own fill + outline (`{ t, c, o }`). Panel titles are white with the place's dark accent outline. (Replaced an earlier canvas-drawn pixel serif that wasn't readable.) Loader minimum is now 5.2s.
+
+**GitHub:** https://github.com/Sri-k23/sriram-world (public, `origin`, branch `main`). Repo-local git identity: Sriram Kanakam / GitHub noreply email. Push with `git push`. Deploy to Vercel after Sriram adds the art.

@@ -505,13 +505,28 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 @keyframes xp-float { 0% { transform: translateY(10px) scale(.6); opacity: 0; } 20% { transform: none; opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-xp { animation: none; } }
 
-/* ---------- Pixel serif headings (UI/PixelText) ---------- */
-.pixel { letter-spacing: 0; }
-.pixel, .pixel canvas { letter-spacing: 0 !important; }
-.pixel canvas { display: block; max-width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
-.opener h1.pixel { font-size: clamp(54px, 10.5vw, 132px); line-height: 1; margin: 8px 0 14px; }
-.loader-title.pixel { font-size: 40px; margin: 8px 0 2px; text-align: center; }
-.loader-title canvas { margin: 0 auto; }
-.hero-band h2.pixel { font-size: clamp(44px, 9vw, 72px); color: #fff; margin: 4px 0 6px; }
-.badge h2.pixel { font-size: 44px; text-align: center; }
-.badge h2.pixel canvas { margin: 0 auto; }
+/* ---------- Game pixel headings (UI/PixelText) ---------- */
+/* Silkscreen Bold + a stepped dark outline (8 hard shadows) + a 3D bottom edge, like an arcade title. */
+.pixel {
+  --o: 2px;               /* outline thickness */
+  --line-c: #5a1e0e;      /* outline colour */
+  --depth-c: #5a1e0e;     /* bottom edge colour */
+  font-family: "Silkscreen", ui-monospace, monospace; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.02em !important; line-height: 1.05; color: #ffc21a;
+  -webkit-font-smoothing: none; font-smooth: never;
+  text-wrap: balance;
+}
+/* declared per word so a word can carry its own outline colour (PixelText `o`) */
+.pixel > span {
+  text-shadow:
+    var(--o) 0 0 var(--line-c), calc(var(--o) * -1) 0 0 var(--line-c),
+    0 var(--o) 0 var(--line-c), 0 calc(var(--o) * -1) 0 var(--line-c),
+    var(--o) var(--o) 0 var(--line-c), calc(var(--o) * -1) var(--o) 0 var(--line-c),
+    var(--o) calc(var(--o) * -1) 0 var(--line-c), calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--line-c),
+    0 calc(var(--o) * 3) 0 var(--depth-c), var(--o) calc(var(--o) * 3) 0 var(--depth-c), calc(var(--o) * -1) calc(var(--o) * 3) 0 var(--depth-c);
+}
+.opener h1.pixel { --o: 3px; font-size: clamp(34px, 7.4vw, 92px); margin: 10px 0 22px; }
+.loader-title.pixel { font-size: 26px; margin: 10px 0 8px; text-align: center; }
+.hero-band h2.pixel { font-size: clamp(30px, 7vw, 52px); margin: 6px 0 14px; color: #fff; --line-c: var(--accent-base); --depth-c: rgba(0,0,0,.28); animation: rise 420ms 60ms cubic-bezier(.2,.9,.3,1) both; }
+.badge h2.pixel { font-size: 32px; text-align: center; margin: 6px 0 14px; }
+@media (max-width: 480px) { .pixel { --o: 2px !important; } }

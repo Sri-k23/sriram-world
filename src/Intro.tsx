@@ -102,7 +102,7 @@ export function Opener() {
       <div className="opener-in">
         <Art src={art.avatar("wave")} className="opener-avatar" />
         <span className="caps">{profile.name} · {profile.title}</span>
-        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#7C5CFF" }, " world."]} />
+        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#9D85FF", o: "#2A1580" }, " world."]} />
         <p>{profile.headline}</p>
         <div className="opener-cta">
           <Button3D autoFocus onClick={enter}>Enter the world <span aria-hidden="true">▸</span></Button3D>
