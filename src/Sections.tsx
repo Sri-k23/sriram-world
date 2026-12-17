@@ -267,17 +267,22 @@ export function Contact() {
           </div>
         </div>
         <div className="pc-addr">
-          <Stamp id="contact" className="pc-stamp" />
-          <span className="postmark" aria-hidden="true" />
           <span className="pc-line"><small>To</small> {profile.name}</span>
-          <button type="button" className="pc-line pc-email" onClick={copy}>
-            <small>At</small> {contact.email} <b className={copied ? "copied on" : "copied"}>{copied ? "Copied!" : "Copy"}</b>
+          <button type="button" className="pc-line pc-email" onClick={copy} aria-label={`Copy email address ${contact.email}`}>
+            <small>At</small> <span className="pc-addr-text">{contact.email}</span>
+            <span className={copied ? "copy-btn on" : "copy-btn"} aria-hidden="true">
+              {copied
+                ? <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                : <svg width="14" height="14" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M11 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6.5A1.5 1.5 0 0 0 3 11h.5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>}
+              {copied ? "Copied!" : "Copy"}
+            </span>
+            <span className="sr-only" aria-live="polite">{copied ? "Email copied" : ""}</span>
           </button>
           <span className="pc-line"><small>From</small> you, hopefully</span>
         </div>
       </div>
-      <ul className="chips links">
-        {links.map(([label, href]) => <li key={label}><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></li>)}
+      <ul className="socials">
+        {links.map(([label, href]) => <li key={label}><a className="social" href={href} target="_blank" rel="noreferrer">{label} <i aria-hidden="true">↗</i></a></li>)}
       </ul>
     </div>
   );
