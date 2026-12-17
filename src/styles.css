@@ -655,8 +655,8 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .sl-die { position: absolute; z-index: 2; left: 88%; top: 86%; transform: translate(-50%, -50%) scale(.62); pointer-events: none; transition: left 380ms cubic-bezier(.2,.9,.3,1), top 380ms cubic-bezier(.2,.9,.3,1), transform 380ms cubic-bezier(.2,.9,.3,1.4); }
 .sl-die.rolling { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .sl-die { transition: none; } }
-/* "↵ Enter" chip on primary buttons */
-.enter-key { font: 700 11px/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .02em; margin-left: 8px; padding: 4px 6px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); color: inherit; opacity: .9; vertical-align: 2px; white-space: nowrap; }
+/* "↵" chip on primary buttons */
+.enter-key { font: 700 13px/1 "Inter Tight", system-ui, sans-serif; margin-left: 8px; padding: 3px 6px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); color: inherit; opacity: .9; vertical-align: 2px; white-space: nowrap; }
 .btn3d.light .enter-key { border-color: var(--line); color: var(--muted); }
 
 /* hero typing effect */
@@ -669,4 +669,3 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 .typed .type-cursor:not(.done)::after { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typed .type-cursor::after { animation: none; opacity: 0; } }
-.enter-key.symbol { padding: 3px 6px; font-size: 13px; }
