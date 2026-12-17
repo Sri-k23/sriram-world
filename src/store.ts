@@ -139,7 +139,7 @@ export const useGame = create<GameState>((set, get) => {
     arrive: (t) => {
       set({ tile: t, activePlace: placeAt(t[0], t[1])?.id ?? null });
       const i = SPARKS.findIndex((s) => s[0] === t[0] && s[1] === t[1]);
-      if (i >= 0 && !get().found.includes(i)) {
+      if (i >= 0 && !get().found.includes(i) && get().tour === null) { // sparks stay hidden during the tour
         set({ found: [...get().found, i], aha: i });
         save(get());
       }

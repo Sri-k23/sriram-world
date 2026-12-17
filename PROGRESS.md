@@ -107,3 +107,9 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - The builder is now a game-style character select: ◀ ▶ or the arrow keys, 13 explorers, and "Surprise me". `Look` is just `{ char }`. Older saved looks reset, so those visitors pick a character again.
 - Still primitives: shopfronts, rooftop landmarks, food cart, boat, discs. These stay because they carry the brand colours and signs.
 - Ideas for later: the commercial pack (in Downloads) for a skyline, and swapping the shop bodies for commercial buildings if wanted.
+
+## Session 7c: Walking tour, 17 Dec 2026 ✅ local + GitHub, not deployed
+- `Tour.tsx` has 8 steps: controls, then a walk to each shop (About → Experience → Contact → Café → Arcade → Projects), then map/stamps/sparks.
+  - Each place step calls `travelTo`. The caps read "Walking there…" until the explorer arrives, and the card takes that shop's accent colour.
+- A progress bar sits at the top left (`.tour-progress`) in place of the "Tour · n of N" text and the dots.
+- During the tour the camera aims lower (`touring` in `World.tsx`), so the explorer stays above the card. Sparks stay hidden during the tour.
