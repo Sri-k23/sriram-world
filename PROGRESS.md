@@ -139,3 +139,7 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 ## Session 7g: Face picker, 17 Dec 2026
 - `public/art/faces/0–12.png` (192px, about 20 KB each) are portraits rendered once from the Kenney GLBs in the browser: head framing, idle pose, transparent background. Re-render them if `CHARACTERS` changes.
 - The builder shows the active face large between ◀ ▶, with a 7-column grid of all 13 faces to tap. This replaces the dots.
+
+## Session 7h: Tour guards, 17 Dec 2026
+- While the tour runs, `interact()` is blocked, so no entering shops (Enter, Space or the A button). `setTour` refuses to start while a place is open.
+- Tour.tsx has a capture-phase key handler: Enter anywhere means Next, held-down repeats are ignored, and Space outside the card is swallowed. After the last step the tour closes for good (`tourSeen`), and Enter works normally again.

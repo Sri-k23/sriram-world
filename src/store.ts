@@ -114,6 +114,7 @@ export const useGame = create<GameState>((set, get) => {
     },
     tour: null,
     setTour: (tour) => {
+      if (tour !== null && get().openPanel) return; // never run the tour on top of an open place
       set({ tour });
       if (tour === null && !get().tourSeen) {
         set({ tourSeen: true });
@@ -146,7 +147,7 @@ export const useGame = create<GameState>((set, get) => {
     },
     interact: () => {
       const p = get().activePlace;
-      if (!p || get().openPanel) return;
+      if (!p || get().openPanel || get().tour !== null) return; // no entering shops while the tour runs
       set({ openPanel: p, caseSlug: null, justStamped: null });
       visit(p);
     },

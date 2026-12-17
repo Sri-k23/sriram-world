@@ -38,6 +38,24 @@ export function Tour() {
   const s = step && step > 0 ? STEPS[step - 1] : null;
   const here = useGame((g) => (s?.place ? g.activePlace === s.place : true));
 
+  // While the tour runs, Enter means "Next" (never "enter this shop"), and a held-down Enter
+  // can't race through steps or spill into the world after the last one.
+  useEffect(() => {
+    if (step === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const t = e.target as HTMLElement;
+      const onTourButton = !!t.closest?.(".tour");
+      if (e.repeat || !onTourButton) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat && e.key === "Enter") (document.querySelector(".tour .tour-cta .btn3d:last-child") as HTMLButtonElement | null)?.click();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [step]);
+
   // walk to this step's place
   useEffect(() => {
     if (s?.place) travelTo(placeById[s.place].tile);
