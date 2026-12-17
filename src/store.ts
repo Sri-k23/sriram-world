@@ -55,7 +55,8 @@ type GameState = Saved & {
   setDraft: (l: Look) => void;
   editAvatar: () => void;     // reopen the builder from the map
   saveAvatar: () => void;
-  tour: number | null;        // product tour step; 0 = the "take the tour?" offer
+  entering: boolean;          // the builder was opened from the landing (so the tour follows it)
+  tour: number | null;        // product tour step (1-based); starts right after the explorer is picked
   setTour: (n: number | null) => void;
   winGame: (game: string) => boolean; // true the first time this game is won (earns XP)
   worldReady: boolean;        // the 3D world has rendered (the loader then finishes its count)
@@ -109,15 +110,16 @@ export const useGame = create<GameState>((set, get) => {
     },
     enter: () => {
       if (get().phase !== "intro") return;
-      if (get().look) set({ phase: "play", tour: get().tourSeen ? null : 0 });
-      else set({ phase: "avatar", draft: DEFAULT_LOOK });
+      // Landing → pick your explorer (your last pick is preselected) → the island tour.
+      set({ phase: "avatar", draft: get().look ?? DEFAULT_LOOK, entering: true });
     },
     draft: DEFAULT_LOOK,
     setDraft: (draft) => set({ draft }),
-    editAvatar: () => set({ phase: "avatar", draft: get().look ?? DEFAULT_LOOK, mapOpen: false, openPanel: null, tour: null }),
+    entering: false,
+    editAvatar: () => set({ entering: false, phase: "avatar", draft: get().look ?? DEFAULT_LOOK, mapOpen: false, openPanel: null, tour: null }),
     saveAvatar: () => {
-      const first = !get().look;
-      set({ look: get().draft, phase: "play", tour: first && !get().tourSeen ? 0 : null });
+      const fromLanding = get().entering;
+      set({ look: get().draft, phase: "play", entering: false, tour: fromLanding && !get().tourSeen ? 1 : null });
       save(get());
     },
     tour: null,

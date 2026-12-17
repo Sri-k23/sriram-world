@@ -70,19 +70,6 @@ export function Tour() {
   }, [s]);
 
   if (step === null) return null;
-  if (step === 0) {
-    return (
-      <section className="tour" role="dialog" aria-labelledby="tour-h">
-        <span className="caps">Welcome, explorer</span>
-        <h2 id="tour-h">Want a quick walking tour?</h2>
-        <p>I'll walk you past every shop in the city and show you where my work lives.</p>
-        <div className="tour-cta">
-          <Button3D variant="light" onClick={() => setTour(null)}>Skip, I'll explore</Button3D>
-          <Button3D accent="#7C5CFF" base="#5638D6" autoFocus onClick={() => setTour(1)}>Take the tour <EnterKey /></Button3D>
-        </div>
-      </section>
-    );
-  }
   const last = step === STEPS.length;
   const accent = s!.place ? placeById[s!.place].accent : "#7C5CFF";
   return (

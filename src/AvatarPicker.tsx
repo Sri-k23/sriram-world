@@ -12,7 +12,7 @@ export function AvatarPicker() {
   const char = useGame((s) => s.draft.char);
   const setDraft = useGame((s) => s.setDraft);
   const save = useGame((s) => s.saveAvatar);
-  const editing = useGame((s) => !!s.look);
+  const editing = useGame((s) => !!s.look && !s.entering); // from the map: "Save"; from the landing: "Start exploring"
   const n = CHARACTERS.length;
   const go = (d: number) => setDraft({ char: (char + d + n) % n });
 

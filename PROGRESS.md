@@ -154,3 +154,7 @@ Key headings (opener, loader title, panel hero titles, World Explorer badge) use
 - Locked shops: a grey disc with a gold padlock in 3D, a padlock and "opens at N XP" on the map, and a sheet with an XP progress bar (Enter shakes it instead of opening). The tour card shows the lock too.
 - When XP crosses a threshold, an "Unlocked" card appears (queued until no panel, spark card or toast is open) with a Walk there button.
 - Deep links (#projects/...) still open directly, so shared case-study links keep working.
+
+## Session 8b: Entry flow, 17 Dec 2026
+- The flow is always landing → explorer picker (the last pick is preselected) → walking tour, which starts straight away. The "Want a quick tour?" card is gone. Returning visitors who have already seen the tour go straight in after the picker; "Replay the tour" is in the map.
+- "Change my avatar" from the map shows "Save" and doesn't start the tour.
