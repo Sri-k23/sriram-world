@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { Art, art } from "./UI/Art";
 import { Stamp } from "./UI/Stamp";
 import { PixelText } from "./UI/PixelText";
+import { Arcade } from "./Games/Arcade";
 import { useGame, XP_STAMP } from "./store";
 import { placeById, type PlaceId } from "./places";
 import { LevelBanner } from "./UI/LevelBanner";
@@ -12,7 +13,7 @@ import { About, CaseStudy, Contact, Experience, HomeIntro, ProjectCards, Testimo
 
 export function PlaceSheet() {
   const id = useGame((s) => s.activePlace);
-  const panel = useGame((s) => s.openPanel || s.aha !== null);
+  const panel = useGame((s) => s.openPanel || s.aha !== null || s.tour !== null);
   const interact = useGame((s) => s.interact);
   const p = id ? placeById[id] : null;
   return (
@@ -46,6 +47,7 @@ function Body({ id }: { id: PlaceId }) {
     case "experience": return <Experience />;
     case "testimonials": return <Testimonials />;
     case "contact": return <Contact />;
+    case "arcade": return <Arcade />;
     case "projects": {
       const proj = projectBySlug(caseSlug);
       return proj ? <CaseStudy project={proj} onBack={() => openCase(null)} /> : <ProjectCards onOpen={openCase} />;

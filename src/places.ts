@@ -1,5 +1,5 @@
 // Places config. Add new places (e.g. the Arcade Pier) here later.
-export type PlaceId = "home" | "about" | "projects" | "experience" | "testimonials" | "contact";
+export type PlaceId = "home" | "about" | "projects" | "experience" | "testimonials" | "contact" | "arcade";
 
 export type Place = {
   id: PlaceId;
@@ -19,6 +19,7 @@ export const places: Place[] = [
   { id: "experience", name: "The Railway", section: "Experience", level: "Level 3", tile: [5, 6], shop: true, accent: "#3D6BFF", base: "#2448C9" },
   { id: "testimonials", name: "The Café", section: "Testimonials", level: "Level 4", tile: [13, 6], shop: true, accent: "#FFB020", base: "#D98A00" },
   { id: "contact", name: "The Post Office", section: "Contact", level: "Level 5", tile: [7, 3], shop: true, accent: "#FF5CA8", base: "#D63A85" },
+  { id: "arcade", name: "The Arcade Pier", section: "Arcade", level: "Bonus", tile: [13, 9], shop: true, accent: "#22C55E", base: "#15934A" },
 ];
 
 export const placeById = Object.fromEntries(places.map((p) => [p.id, p])) as Record<PlaceId, Place>;

@@ -28,7 +28,7 @@ const row = (r: number, cols: number[]): Tile[] => cols.map((c) => [c, r]);
 export const HOUSES: Tile[] = [
   ...row(2, [2, 3, 4, 5, 9, 10, 11, 12]),
   ...row(5, [0, 1, 2, 8, 9, 10]),
-  ...row(8, [4, 5, 6, 12, 13, 14]),
+  ...row(8, [4, 5, 6]), // cols 12–14 of row 8 are the Arcade Pier
 ];
 export const TREES: Tile[] = [
   [4, 0], [7, 0], [10, 0], [0, 4], [2, 4], [5, 4], [9, 4], [13, 4],

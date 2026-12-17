@@ -64,6 +64,7 @@ function ShopFront({ place }: { place: PlaceT }) {
 export function Place({ place }: { place: PlaceT }) {
   const active = useGame((s) => s.activePlace === place.id);
   const visited = useGame((s) => s.visited.includes(place.id));
+  const building = useGame((s) => s.phase === "avatar"); // keep the builder close-up clean
   const marker = useRef<THREE.Group>(null!);
   const lm = useRef<THREE.Group>(null!);
   const [x, z] = toWorld(...place.tile);
@@ -79,6 +80,7 @@ export function Place({ place }: { place: PlaceT }) {
     else if (place.id === "contact") l.rotation.y = Math.sin(t * 0.8) * 0.35;
     else if (place.id === "testimonials") l.rotation.z = Math.sin(t * 1.3) * 0.04;
     else if (place.id === "projects") l.scale.setScalar(1.3 + Math.sin(t * 1.2) * 0.03);
+    else if (place.id === "arcade") l.rotation.y = Math.sin(t * 2.2) * 0.12;
     if (marker.current) {
       marker.current.position.y = 1.2 + Math.sin(t * 3 + phase) * 0.08;
       marker.current.rotation.y = t * 1.5;
@@ -109,7 +111,7 @@ export function Place({ place }: { place: PlaceT }) {
         </mesh>
       )}
       {/* floating marker: shown on the place you're at and on every place not stamped yet */}
-      {(active || !visited) && (
+      {!building && (active || !visited) && (
         <group ref={marker} position-y={1.2}>
           <mesh rotation-x={Math.PI} material={toon(place.accent)}>
             <coneGeometry args={[0.12, 0.22, 4]} />

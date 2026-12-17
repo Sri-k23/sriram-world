@@ -78,7 +78,7 @@ export function Loader() {
     <div className={`loading ${done ? "out" : ""}`} role="status" aria-label={`Loading, ${pct}%`}>
       <div className="passport">
         <div className="passport-top">
-          <span className="caps">Passport · {profile.name}</span>
+          <span className="caps">Passport</span>
           <span className="pct">{String(pct).padStart(2, "0")}%</span>
         </div>
         <Turntable />
@@ -101,13 +101,9 @@ export function Opener() {
     <section className="opener" aria-labelledby="opener-h">
       <div className="opener-in">
         <Art src={art.avatar("wave")} className="opener-avatar" />
-        <span className="caps">{profile.name} · {profile.title}</span>
-        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#9D85FF", o: "#2A1580" }, " world."]} />
+        <PixelText id="opener-h" parts={["Welcome to a ", { t: "design engineer's", c: "#9D85FF", o: "#2A1580" }, " world"]} />
         <p>{profile.headline}</p>
-        <div className="opener-cta">
-          <Button3D autoFocus onClick={enter}>Enter the world <span aria-hidden="true">▸</span></Button3D>
-          <span className="muted">Walk the city. Every shop opens a part of my work.</span>
-        </div>
+        <Button3D autoFocus onClick={enter}>Enter the world <span aria-hidden="true">▸</span></Button3D>
       </div>
     </section>
   );

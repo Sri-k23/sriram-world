@@ -5,7 +5,8 @@ import { PlacePanel, PlaceSheet } from "./PlaceUI";
 import { Loader, Opener } from "./Intro";
 import { Aha, Badge, MapOverlay, Toast, TopBar } from "./Hud";
 import { DPad } from "./UI/DPad";
-import { KeyHint } from "./UI/KeyHint";
+import { AvatarPicker } from "./AvatarPicker";
+import { Tour } from "./Tour";
 
 // The 3D city is code-split so the loader paints immediately.
 const World = lazy(() => import("./World/World"));
@@ -21,12 +22,13 @@ export default function App() {
       </Suspense>
       {phase === "loading" && <Loader />}
       {phase === "intro" && <Opener />}
+      {phase === "avatar" && <AvatarPicker />}
       {phase === "play" && (
         <>
           <TopBar />
           <PlaceSheet />
           <Aha />
-          <KeyHint />
+          <Tour />
           <DPad />
           <PlacePanel />
           <MapOverlay />

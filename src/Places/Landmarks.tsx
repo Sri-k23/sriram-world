@@ -16,6 +16,7 @@ export function Landmark({ id, ...c }: P & { id: PlaceId }) {
     case "experience": return <Railway {...c} />;
     case "testimonials": return <Cafe {...c} />;
     case "contact": return <PostOffice {...c} />;
+    case "arcade": return <ArcadeCabinet {...c} />;
   }
 }
 
@@ -187,6 +188,36 @@ function PostOffice({ accent, base }: P) {
       <mesh position={[-0.25, 1.15, 0.1]} rotation={[Math.PI / 2, 0, 0.6]} scale={[1, 1, 0.25]} material={toon(WHITE)}>
         <coneGeometry args={[0.14, 0.4, 3]} />
       </mesh>
+    </group>
+  );
+}
+
+// Arcade: a chunky arcade cabinet with a glowing screen, joystick and two buttons.
+function ArcadeCabinet({ accent, base }: P) {
+  return (
+    <group>
+      <RoundedBox args={[0.5, 0.9, 0.42]} radius={0.05} position-y={0.45} material={toon(base)} />
+      <RoundedBox args={[0.54, 0.16, 0.46]} radius={0.04} position-y={0.96} material={toon(accent)} />
+      <mesh position={[0, 0.66, 0.2]} rotation-x={-0.25} material={toon(INK)}>
+        <boxGeometry args={[0.38, 0.28, 0.02]} />
+      </mesh>
+      <mesh position={[0, 0.66, 0.215]} rotation-x={-0.25} material={toon("#7CF2A8")}>
+        <boxGeometry args={[0.3, 0.2, 0.01]} />
+      </mesh>
+      <mesh position={[0, 0.42, 0.26]} rotation-x={0.5} material={toon(accent)}>
+        <boxGeometry args={[0.46, 0.04, 0.16]} />
+      </mesh>
+      <mesh position={[-0.1, 0.5, 0.27]} material={toon(INK)}>
+        <cylinderGeometry args={[0.015, 0.015, 0.1, 6]} />
+      </mesh>
+      <mesh position={[-0.1, 0.56, 0.27]} material={toon("#FF5C5C")}>
+        <sphereGeometry args={[0.035, 10, 8]} />
+      </mesh>
+      {[0.06, 0.14].map((x, i) => (
+        <mesh key={x} position={[x, 0.47, 0.29]} rotation-x={0.5} material={toon(i ? "#FFB020" : "#3D6BFF")}>
+          <cylinderGeometry args={[0.03, 0.03, 0.03, 12]} />
+        </mesh>
+      ))}
     </group>
   );
 }

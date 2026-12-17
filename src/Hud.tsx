@@ -73,6 +73,10 @@ export function MapOverlay() {
           ))}
         </ul>
         <p className="muted">The black dot is you. Sparks are hidden around the city: find them on foot.</p>
+        <div className="row">
+          <Button3D variant="light" onClick={() => { setMap(false); useGame.getState().setTour(1); }}>Replay the tour</Button3D>
+          <Button3D variant="light" onClick={() => useGame.getState().editAvatar()}>Change my avatar</Button3D>
+        </div>
       </div>
     </div>
   );

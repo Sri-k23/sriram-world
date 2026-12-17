@@ -87,3 +87,12 @@
 Key headings (opener, loader title, panel hero titles, World Explorer badge) use `UI/PixelText.tsx`: real text in **Silkscreen 700** (Google Fonts) styled like an arcade title: yellow fill, 8 hard text-shadows for a stepped dark outline, plus a 3D bottom edge (`.pixel` in styles.css; `--o` thickness, `--line-c` outline, `--depth-c` edge). Parts can carry their own fill + outline (`{ t, c, o }`). Panel titles are white with the place's dark accent outline. (Replaced an earlier canvas-drawn pixel serif that wasn't readable.) Loader minimum is now 5.2s.
 
 **GitHub:** https://github.com/Sri-k23/sriram-world (public, `origin`, branch `main`). Repo-local git identity: Sriram Kanakam / GitHub noreply email. Push with `git push`. Deploy to Vercel after Sriram adds the art.
+
+## Session 7 — Centred hero, avatar builder, tour, Arcade (17 Dec 2026) ✅ local + GitHub, not deployed
+**Done:**
+- Hero (`Intro.tsx` `Opener`): centred, no name, smaller pixel headline over a white radial glow; the "walk the city" hint line is gone (the tour covers it). Loader caps now just "Passport".
+- Avatar builder (`AvatarPicker.tsx`): after "Enter the world", first-time visitors pick skin (5), hair (5 styles × 4 colours), outfit (6) and an extra (backpack/cap/camera/headphones), or "Surprise me". Camera swoops to a close-up and the avatar spins (`World.tsx` builder shot, `Avatar.tsx` turntable). Saved in localStorage (`look`); "Change my avatar" in the map. Preset skin cards appear automatically when `public/art/skins/N.png` exist (`PRESETS` in store.ts).
+- Product tour (`Tour.tsx`): offered once after the builder ("Take the tour" / "Skip, I'll explore"), 6 steps, skippable at every step, highlights the D-pad/A button/Map/XP pill, replayable from the map. `tourSeen` saved.
+- Arcade Pier (new 7th place, `places.ts` `arcade` at [13,9], arcade-cabinet landmark): tic-tac-toe vs a light AI and Snakes & Ladders vs the computer (`src/Games/`). First win of each = +15 XP, Brilliant-style result bar with "Why?". The badge now needs 7 stamps.
+- Removed the desktop key-hint card.
+- ASSETS.md sections 7–9: 8 explorer skin cards, 7 seamless textures, sky. Textures and sky are NOT wired yet (wire when files land). Realistic 3D models would need CC0 GLB packs (Kenney/Quaternius): needs Sriram's OK.

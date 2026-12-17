@@ -22,6 +22,7 @@ export function useKeyboard() {
         }
         return;
       }
+      if (g.phase === "avatar") return; // the builder is a normal form
       if (e.code === "Escape") return g.close();
       if (g.badgeOpen) return;
       if (g.aha !== null && act && !onControl) return g.close();

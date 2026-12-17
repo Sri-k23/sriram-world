@@ -97,6 +97,55 @@ These follow the order of `personality` in `content.ts`. If you reorder that lis
 
 ---
 
+## 7. Explorer skins: visitor avatars (8 presets)
+Shown as **preset cards in the avatar builder**, so a visitor can pick a ready-made look with one tap, then fine-tune it. Each preset maps to the builder's options (skin, hair, outfit colour, extra), so the 3D walker matches its card.
+
+Use the 3D style block above, then add:
+
+> Full-body chunky toy character, about 2.5 heads tall, standing in a friendly three-quarter pose, waving slightly. Big round head, simple dot eyes and a small smile, smooth matte skin, soft cloth hoodie with visible fabric folds, chunky sneakers with stitching detail. More realistic materials than a flat toy (subtle skin subsurface glow, fabric texture, rubber soles), still stylised and cute. 1024×1024, transparent background, whole body in frame, the same size and position in every image.
+
+Then describe each one:
+
+| File | Character |
+|---|---|
+| `public/art/skins/0.png` | light skin, short black hair, coral `#FF7A59` hoodie, blue backpack |
+| `public/art/skins/1.png` | medium skin, long dark-brown hair, violet `#7C5CFF` hoodie, film camera on a strap |
+| `public/art/skins/2.png` | medium-brown skin, black hair in a top bun, blue `#3D6BFF` hoodie, pink headphones |
+| `public/art/skins/3.png` | deep-brown skin, short curly black hair, amber `#FFB020` hoodie, matching cap |
+| `public/art/skins/4.png` | light-medium skin, shaved head, green `#22C55E` hoodie, no accessory |
+| `public/art/skins/5.png` | medium skin, copper-brown long hair, pink `#FF5CA8` hoodie, blue backpack |
+| `public/art/skins/6.png` | brown skin, grey short hair (a cheerful grandparent), blue hoodie, camera |
+| `public/art/skins/7.png` | deep-brown skin, black bun, coral hoodie, headphones |
+
+---
+
+## 8. Ground and building textures (make the island feel real)
+These are **seamless, tileable** square textures wrapped onto the 3D streets, grass, water and walls. Use this block **instead of** the 3D style block:
+
+> Seamless tileable texture, top-down orthographic view, even soft lighting with no shadows or highlights in one direction, no perspective, no objects, no text. Stylised realism: real material detail but slightly simplified and clean, pleasant saturated colours. 1024×1024, edges must wrap perfectly when tiled.
+
+| File | Texture |
+|---|---|
+| `public/art/textures/grass.png` | short, lush park grass with tiny clover and a few small daisies, fresh green `#9BD65A` |
+| `public/art/textures/road.png` | smooth light-grey asphalt with fine aggregate and faint wear, no markings |
+| `public/art/textures/pavement.png` | warm sandstone paving slabs in a neat grid with thin grout lines |
+| `public/art/textures/water.png` | clear turquoise shallow sea seen from above, soft ripples and caustic light patterns |
+| `public/art/textures/sand.png` | fine golden beach sand with subtle ripples |
+| `public/art/textures/wall.png` | smooth painted plaster wall, off-white, very subtle hand-trowelled texture |
+| `public/art/textures/roof.png` | terracotta roof tiles in neat rows |
+
+---
+
+## 9. Sky backdrop (1)
+`public/art/sky.png`, **2048×1024, not transparent.**
+
+> Soft daytime sky for a playful 3D game: light blue at the top fading to warm white at the horizon, a few fluffy stylised cumulus clouds, a gentle sun glow in the upper right. No land, no birds, no text.
+
+---
+
+## A note on fully realistic 3D
+ChatGPT makes flat images, so it can't produce the 3D models themselves. The art above makes the island look more real through textures, the sky and skin cards. If you also want realistic **3D** people, trees and buildings, the next step is free low-poly 3D model packs (CC0 licence, for example Kenney or Quaternius). That would add downloads, so it needs your go-ahead first.
+
 ## Checklist
 - [ ] Avatar turnaround 0–5 + wave
 - [ ] 6 place illustrations
@@ -104,3 +153,6 @@ These follow the order of `personality` in `content.ts`. If you reorder that lis
 - [ ] 5 Aha icons
 - [ ] 3 small icons
 - [ ] og.png
+- [ ] 8 explorer skins
+- [ ] 7 textures
+- [ ] sky.png

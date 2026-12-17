@@ -32,6 +32,7 @@ export const teasers: Record<PlaceId, string> = {
   experience: experience.map((r) => r.company).join(" · "),
   testimonials: "Kind words from people I've worked with.",
   contact: contact.cta,
+  arcade: "Take a break: tic-tac-toe and Snakes & Ladders against the computer.",
 };
 
 export function ResumeButton() {

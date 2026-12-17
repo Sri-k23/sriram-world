@@ -25,7 +25,9 @@ function CameraRig() {
 
   useFrame(({ camera, size }, dt) => {
     dt = Math.min(dt, 0.05);
-    const play = useGame.getState().phase === "play";
+    const phase = useGame.getState().phase;
+    const play = phase === "play" || phase === "avatar";
+    const build = phase === "avatar";
     fly.current = reducedMotion ? (play ? 1 : 0) : THREE.MathUtils.clamp(fly.current + (play ? dt : -dt) / 2, 0, 1);
     const e = smooth(fly.current);
     const portrait = size.width < size.height;
@@ -33,11 +35,11 @@ function CameraRig() {
 
     const R = portrait ? 30 : 19;
     v.over.set(Math.sin(ang.current) * R, R * 0.7, Math.cos(ang.current) * R);
-    const k = portrait ? 1.3 : 1;
+    const k = (portrait ? 1.3 : 1) * (build ? 0.42 : 1); // builder: close-up on the avatar
     v.near.set(0, 7.2 * k, 7.4 * k);
 
     // look slightly ahead of the avatar on touch so the D-pad and sheet don't cover it
-    v.want.set(motion.x, 0.4, motion.z + (coarse ? 1.6 : 0.4));
+    v.want.set(motion.x + (build && !portrait ? 0.9 : 0), build ? 0.55 : 0.4, motion.z + (build ? (portrait ? 1.9 : 0) : coarse ? 1.6 : 0.4));
     follow.current.lerp(v.want, 1 - Math.exp(-dt * 6));
     v.look.set(0, portrait ? -9 : -5, 0).lerp(follow.current, e); // opener: push the city into the top half, above the headline
     camera.position.copy(v.over).lerp(v.near, e).add(v.look);
