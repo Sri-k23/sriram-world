@@ -518,6 +518,8 @@ a.btn3d, span.btn3d { display: inline-flex; align-items: center; justify-content
 }
 .pixel > span { text-shadow: 0 var(--o) 0 var(--depth-c); }
 .opener h1.pixel { --o: 4px; font-size: clamp(44px, 8.4vw, 100px); line-height: 1.02; margin: 0 0 8px; text-align: center; }
+/* desktop/tablet: smaller so the headline sits on two lines ("Welcome To A Design / Engineer's World") */
+@media (min-width: 768px) { .opener h1.pixel { font-size: clamp(40px, 5.4vw, 78px); } }
 /* the font has one weight: a same-colour stroke fattens each dot so the headline reads bolder */
 .opener h1.pixel > span { -webkit-text-stroke: 0.012em currentColor; paint-order: stroke fill; }
 .loader-title.pixel { font-size: 26px; margin: 10px 0 8px; text-align: center; }
